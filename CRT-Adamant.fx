@@ -4,10 +4,10 @@
 
 uniform float HCRT_HDR                             <ui_category = "Your Display's Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 1.0;  ui_label = "SDR | HDR";> = 1.0;
 uniform float HCRT_LCD_RESOLUTION                  <ui_category = "Your Display's Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 2.0;     ui_step = 1.0;  ui_label = "Display's Resolution: 1080p | 4K | 8K";> = 1.0;
-uniform float HCRT_LCD_SUBPIXEL                    <ui_category = "Your Display's Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 2.0;     ui_step = 1.0;  ui_label = "Display's Subpixel Layout: RGB | RWBG (OLED) | BGR";> = 0.0;
+uniform float HCRT_LCD_SUBPIXEL                    <ui_category = "Your Display's Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 3.0;     ui_step = 1.0;  ui_label = "Display's Subpixel Layout: RGB | RWBG (OLED) | BGR | BRG";> = 0.0;
 
-uniform float HCRT_MAX_NITS                        <ui_category = "HDR Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 10000.0; ui_step = 10.0; ui_label = "HDR: Display's Peak Luminance";> = 1000.0;
-uniform float HCRT_PAPER_WHITE_NITS                <ui_category = "HDR Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 10000.0; ui_step = 10.0; ui_label = "HDR: Display's Paper White Luminance";> = 200.0;
+uniform float HCRT_MAX_NITS                        <ui_category = "HDR Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 10000.0; ui_step = 10.0; ui_label = "HDR: Display's Peak Luminance";> = 668.0;
+uniform float HCRT_PAPER_WHITE_NITS                <ui_category = "HDR Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 10000.0; ui_step = 10.0; ui_label = "HDR: Display's Paper White Luminance";> = 668.0;
 uniform float HCRT_CONTENT_GAMUT                   <ui_category = "HDR Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 27.0;     ui_step = 1.0;  ui_label = "HDR: Content Color Gamut";> = 17.0;
 
 uniform float gamutsupport1                        <ui_category = "Content Color Gamut Key"; ui_type = "drag"; ui_min = 0.0; ui_max = 0.0;    ui_step = 0.0;  ui_label = "0:CBS1951 | 1:1953 | 2:1953RP | 3:1961RP | 4:1964";> = 0.0;
@@ -20,29 +20,29 @@ uniform float gamutsupport7                        <ui_category = "Content Color
 
 uniform float HCRT_CRT_SCREEN_TYPE                 <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 2.0;     ui_step = 1.0;  ui_label = "Screen Type: APERTURE GRILLE | SHADOW MASK | SLOT MASK";> = 0.0;
 uniform float HCRT_CRT_RESOLUTION                  <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 3.0;     ui_step = 1.0;  ui_label = "Resolution: 300TVL | 600TVL | 800TVL | 1000TVL";> = 1.0;
-uniform float HCRT_DOWNSAMPLE                      <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 1.0;  ui_label = "Downsample: Point | Box";> = 1.0;
+uniform float HCRT_DOWNSAMPLE                      <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 1.0;  ui_label = "Downsample: Point | Box";> = 0.0;
 uniform float HCRT_WHITE_TEMPERATURE_D65           <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 18500.0; ui_step = 100.0; ui_label = "D65 White Temperature (Kelvin)";> = 6504.0;
-uniform float HCRT_WHITE_TEMPERATURE_D93           <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 18500.0; ui_step = 100.0; ui_label = "D93 White Temperature (Kelvin)";> = 9305.0;
+uniform float HCRT_WHITE_TEMPERATURE_D93           <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 18500.0; ui_step = 100.0; ui_label = "D93 White Temperature (Kelvin)";> = 6504.0;
 uniform float HCRT_BRIGHTNESS                      <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = -1.0; ui_max = 1.0;    ui_step = 0.01;  ui_label = "Brightness";> = 0.0;
 uniform float HCRT_CONTRAST                        <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = -1.0; ui_max = 1.0;    ui_step = 0.01;  ui_label = "Contrast";> = 0.0;
 uniform float HCRT_SATURATION                      <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = -1.0; ui_max = 1.0;    ui_step = 0.01;  ui_label = "Saturation";> = 0.0;
-uniform float HCRT_GAMMA_IN                        <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 1.0;  ui_max = 5.0;    ui_step = 0.01;  ui_label = "Gamma";> = 2.22;
-uniform float HCRT_GAMMA_CUTOFF                    <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0;  ui_max = 100.0;  ui_step = 1.0;   ui_label = "Inverse Gamma Cutoff (x1000)";> = 1.0;
+uniform float HCRT_GAMMA_IN                        <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 1.0;  ui_max = 5.0;    ui_step = 0.01;  ui_label = "Gamma";> = 2.4;
+uniform float HCRT_GAMMA_CUTOFF                    <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0;  ui_max = 100.0;  ui_step = 1.0;   ui_label = "Inverse Gamma Cutoff (x1000)";> = 81.0;
 
 uniform float HCRT_V_SIZE                          <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Vertical Size";> = 1.0;
 uniform float HCRT_V_CENT                          <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = -200.0; ui_max = 200.0;ui_step = 1.0;   ui_label = "Vertical Center";> = 0.0;
-uniform float HCRT_RED_VERTICAL_CONVERGENCE        <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = -10.0 ; ui_max = 10.0; ui_step = 0.01;  ui_label = "Red Vertical Deconvergence";> = -0.14;
+uniform float HCRT_RED_VERTICAL_CONVERGENCE        <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = -10.0 ; ui_max = 10.0; ui_step = 0.01;  ui_label = "Red Vertical Deconvergence";> = 0.0;
 uniform float HCRT_GREEN_VERTICAL_CONVERGENCE      <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = -10.0 ; ui_max = 10.0; ui_step = 0.01;  ui_label = "Green Vertical Deconvergence";> = 0.0;
 uniform float HCRT_BLUE_VERTICAL_CONVERGENCE       <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = -10.0 ; ui_max = 10.0; ui_step = 0.01;  ui_label = "Blue Vertical Deconvergence";> = 0.0;
-uniform float HCRT_RED_SCANLINE_MIN                <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Red Scanline Min";> = 0.55;
-uniform float HCRT_RED_SCANLINE_MAX                <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Red Scanline Max";> = 0.82;
-uniform float HCRT_RED_SCANLINE_ATTACK             <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Red Scanline Attack";> = 0.65;
-uniform float HCRT_GREEN_SCANLINE_MIN              <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Green Scanline Min";> = 0.55;
-uniform float HCRT_GREEN_SCANLINE_MAX              <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Green Scanline Max";> = 0.90;
-uniform float HCRT_GREEN_SCANLINE_ATTACK           <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Green Scanline Attack";> = 0.13;
-uniform float HCRT_BLUE_SCANLINE_MIN               <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Blue Scanline Min";> = 0.72;
+uniform float HCRT_RED_SCANLINE_MIN                <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Red Scanline Min";> = 0.65;
+uniform float HCRT_RED_SCANLINE_MAX                <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Red Scanline Max";> = 1.00;
+uniform float HCRT_RED_SCANLINE_ATTACK             <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Red Scanline Attack";> = 0.20;
+uniform float HCRT_GREEN_SCANLINE_MIN              <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Green Scanline Min";> = 0.65;
+uniform float HCRT_GREEN_SCANLINE_MAX              <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Green Scanline Max";> = 1.00;
+uniform float HCRT_GREEN_SCANLINE_ATTACK           <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Green Scanline Attack";> = 0.20;
+uniform float HCRT_BLUE_SCANLINE_MIN               <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Blue Scanline Min";> = 0.65;
 uniform float HCRT_BLUE_SCANLINE_MAX               <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Blue Scanline Max";> = 1.0;
-uniform float HCRT_BLUE_SCANLINE_ATTACK            <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Blue Scanline Attack";> = 0.65;
+uniform float HCRT_BLUE_SCANLINE_ATTACK            <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Blue Scanline Attack";> = 0.20;
 
 uniform float HCRT_H_SIZE                          <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Horizontal Size";> = 1.0;
 uniform float HCRT_H_CENT                          <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = -200.0; ui_max = 200.0;ui_step = 1.0;   ui_label = "Horizontal Center";> = 0.0;
@@ -50,11 +50,11 @@ uniform float HCRT_RED_HORIZONTAL_CONVERGENCE      <ui_category = "Horizontal Se
 uniform float HCRT_GREEN_HORIZONTAL_CONVERGENCE    <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = -10.0 ; ui_max = 10.0; ui_step = 0.01;  ui_label = "Green Horizontal Deconvergence";> = 0.0;
 uniform float HCRT_BLUE_HORIZONTAL_CONVERGENCE     <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = -10.0 ; ui_max = 10.0; ui_step = 0.01;  ui_label = "Blue Horizontal Deconvergence";> = 0.0;
 uniform float HCRT_RED_BEAM_SHARPNESS              <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 5.0;     ui_step = 0.05;  ui_label = "Red Beam Sharpness";> = 1.75;
-uniform float HCRT_RED_BEAM_ATTACK                 <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 2.0;     ui_step = 0.01;  ui_label = "Red Beam Attack";> = 0.72;
-uniform float HCRT_GREEN_BEAM_SHARPNESS            <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 5.0;     ui_step = 0.05;  ui_label = "Green Beam Sharpness";> = 1.60;
-uniform float HCRT_GREEN_BEAM_ATTACK               <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 2.0;     ui_step = 0.01;  ui_label = "Green Beam Attack";> = 0.80;
-uniform float HCRT_BLUE_BEAM_SHARPNESS             <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 5.0;     ui_step = 0.05;  ui_label = "Blue Beam Sharpness";> = 1.90;
-uniform float HCRT_BLUE_BEAM_ATTACK                <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 2.0;     ui_step = 0.01;  ui_label = "Blue Beam Attack";> = 0.45;
+uniform float HCRT_RED_BEAM_ATTACK                 <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 2.0;     ui_step = 0.01;  ui_label = "Red Beam Attack";> = 0.50;
+uniform float HCRT_GREEN_BEAM_SHARPNESS            <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 5.0;     ui_step = 0.05;  ui_label = "Green Beam Sharpness";> = 1.75;
+uniform float HCRT_GREEN_BEAM_ATTACK               <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 2.0;     ui_step = 0.01;  ui_label = "Green Beam Attack";> = 0.50;
+uniform float HCRT_BLUE_BEAM_SHARPNESS             <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 5.0;     ui_step = 0.05;  ui_label = "Blue Beam Sharpness";> = 1.75;
+uniform float HCRT_BLUE_BEAM_ATTACK                <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 2.0;     ui_step = 0.01;  ui_label = "Blue Beam Attack";> = 0.50;
 
 uniform float HCRT_COLOUR_ACCURATE                 <ui_category = "Legacy/Support Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 1.0;  ui_label = "Mask Accurate/Colour Accurate";> = 1.0;
 uniform float HCRT_CRT_COLOUR_SYSTEM               <ui_category = "Legacy/Support Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 3.0;     ui_step = 1.0;  ui_label = "Colour System: r709 | PAL | NTSC-U | NTSC-J";> = 0.0;
@@ -62,12 +62,12 @@ uniform float HCRT_CRT_PHOSPHOR_SET                <ui_category = "Legacy/Suppor
 uniform float HCRT_PIN_PHASE                       <ui_category = "Legacy/Support Settings"; ui_type = "drag"; ui_min = -0.2; ui_max = 0.2;    ui_step = 0.01;  ui_label = "Pin Phase";> = 0.0;
 uniform float HCRT_PIN_AMP                         <ui_category = "Legacy/Support Settings"; ui_type = "drag"; ui_min = -0.2; ui_max = 0.2;    ui_step = 0.01;  ui_label = "Pin Amp";> = 0.0;
 
-uniform float HCRT_OUTPUT_COLOUR_SPACE             <ui_category = "SDR Mode Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 2.0;     ui_step = 1.0;  ui_label = "SDR: Display's Colour Space: r709 | sRGB | DCI-P3";> = 1.0;
+uniform float HCRT_OUTPUT_COLOUR_SPACE             <ui_category = "SDR Mode Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 2.0;     ui_step = 1.0;  ui_label = "SDR: Display's Colour Space: r709 | sRGB | DCI-P3";> = 0.0;
 uniform float HCRT_R709_GAMMA_OUT                  <ui_category = "SDR Mode Settings"; ui_type = "drag"; ui_min = 1.0; ui_max = 5.0;     ui_step = 0.01; ui_label = "SDR: r709 Gamma";> = 2.22;
 uniform float HCRT_SRGB_GAMMA_OUT                  <ui_category = "SDR Mode Settings"; ui_type = "drag"; ui_min = 1.0; ui_max = 5.0;     ui_step = 0.01; ui_label = "SDR: sRGB Gamma";> = 2.4;
 uniform float HCRT_P3_GAMMA_OUT                    <ui_category = "SDR Mode Settings"; ui_type = "drag"; ui_min = 1.0; ui_max = 5.0;     ui_step = 0.01; ui_label = "SDR: DCI-P3 Gamma";> = 2.6;
-uniform float HCRT_R709_GAMMA_CUTOFF               <ui_category = "SDR Mode Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 100.0;   ui_step = 1.0;  ui_label = "SDR: r709 Gamma Cutoff (x1000)";> = 1.0;
-uniform float HCRT_SRGB_GAMMA_CUTOFF               <ui_category = "SDR Mode Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 100.0;   ui_step = 1.0;  ui_label = "SDR: sRGB Gamma Cutoff (x1000)";> = 1.0;
+uniform float HCRT_R709_GAMMA_CUTOFF               <ui_category = "SDR Mode Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 100.0;   ui_step = 1.0;  ui_label = "SDR: r709 Gamma Cutoff (x1000)";> = 18.0;
+uniform float HCRT_SRGB_GAMMA_CUTOFF               <ui_category = "SDR Mode Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 100.0;   ui_step = 1.0;  ui_label = "SDR: sRGB Gamma Cutoff (x1000)";> = 31.0;
 
 
 #define COMPAT_TEXTURE(c, d) tex2D(c, d)
@@ -119,7 +119,7 @@ static const float3 kColourMask[3] = { kRedChannel, kGreenChannel, kBlueChannel 
 #define kSlotMask          2
 #define kBlackWhiteMask    3
 
-#define kBGRAxis           3
+#define kBGRAxis           4
 #define kTVLAxis           4
 #define kResolutionAxis    3
 
@@ -139,10 +139,11 @@ static const float kApertureGrilleMaskSize[kResolutionAxis * kTVLAxis] = {
 #define kRGBX             kRed, kGreen, kBlue, kBlack  
 #define kRBGX             kRed, kBlue, kGreen, kBlack  
 #define kBGRX             kBlue, kGreen, kRed, kBlack  
+#define kBRGX             kBlue, kRed, kGreen, kBlack  
 
 static const uint kApertureGrilleMasks1080p300TVL[kBGRAxis * kMaxApertureGrilleSize] = 
 {
-   kRGBX, kRBGX, kBGRX
+   kRGBX, kRBGX, kBGRX, kBRGX
 };
 
 #undef kMaxApertureGrilleSize
@@ -150,24 +151,27 @@ static const uint kApertureGrilleMasks1080p300TVL[kBGRAxis * kMaxApertureGrilleS
 #undef kRGBX           
 #undef kRBGX           
 #undef kBGRX  
+#undef kBRGX
 
 // 600TVL
 #define kMaxApertureGrilleSize       2
 
 #define kMG               kMagenta, kGreen  
 #define kYB               kYellow, kBlue  
-#define kGM               kGreen, kMagenta  
+#define kGM               kGreen, kMagenta 
+#define kRC               kRed, kCyan
 
 static const uint kApertureGrilleMasks1080p600TVL[kBGRAxis * kMaxApertureGrilleSize] = 
 {
-   kMG, kYB, kGM
+   kMG, kYB, kGM, kRC
 };
 
 #undef kMaxApertureGrilleSize
 
 #undef kMG             
 #undef kYB             
-#undef kGM             
+#undef kGM        
+#undef kRC
 
 // 800TVL
 #define kMaxApertureGrilleSize       1
@@ -176,13 +180,13 @@ static const uint kApertureGrilleMasks1080p600TVL[kBGRAxis * kMaxApertureGrilleS
 
 static const uint kApertureGrilleMasks1080p800TVL[kBGRAxis * kMaxApertureGrilleSize] = 
 {
-   kW, kW, kW
+   kW, kW, kW, kW
 };
 
 // 1000TVL
 static const uint kApertureGrilleMasks1080p1000TVL[kBGRAxis * kMaxApertureGrilleSize] = 
 {
-   kW, kW, kW
+   kW, kW, kW, kW
 };
 
 #undef kMaxApertureGrilleSize   
@@ -198,10 +202,11 @@ static const uint kApertureGrilleMasks1080p1000TVL[kBGRAxis * kMaxApertureGrille
 #define kRRGGBBX          kRed, kRed, kGreen, kGreen, kBlue, kBlue, kBlack  
 #define kRRBBGGX          kRed, kRed, kBlue, kBlue, kGreen, kGreen, kBlack  
 #define kBBGGRRX          kBlue, kBlue, kGreen, kGreen, kRed, kRed, kBlack  
+#define kBBRRGGX          kBlue, kBlue, kRed, kRed, kGreen, kGreen, kBlack
 
 static const uint kApertureGrilleMasks4K300TVL[kBGRAxis * kMaxApertureGrilleSize] = 
 { 
-   kRRGGBBX, kRRBBGGX, kBBGGRRX
+   kRRGGBBX, kRRBBGGX, kBBGGRRX, kBBRRGGX
 };
 
 #undef kMaxApertureGrilleSize 
@@ -209,6 +214,7 @@ static const uint kApertureGrilleMasks4K300TVL[kBGRAxis * kMaxApertureGrilleSize
 #undef kRRGGBBX        
 #undef kRRBBGGX       
 #undef kBBGGRRX  
+#undef kBBRRGGX
 
 // 600TVL
 #define kMaxApertureGrilleSize       4
@@ -216,17 +222,19 @@ static const uint kApertureGrilleMasks4K300TVL[kBGRAxis * kMaxApertureGrilleSize
 #define kRGBX             kRed, kGreen, kBlue, kBlack  
 #define kRBGX             kRed, kBlue, kGreen, kBlack  
 #define kBGRX             kBlue, kGreen, kRed, kBlack  
+#define kBRGX             kBlue, kRed, kGreen, kBlack
 
 static const uint kApertureGrilleMasks4K600TVL[kBGRAxis * kMaxApertureGrilleSize] = 
 { 
-   kRGBX, kRBGX, kBGRX 
+   kRGBX, kRBGX, kBGRX, kBRGX
 };
 
 #undef kMaxApertureGrilleSize 
 
 #undef kRGBX           
 #undef kRBGX           
-#undef kBGRX             
+#undef kBGRX   
+#undef kBRGX          
 
 // 800TVL
 #define kMaxApertureGrilleSize       3
@@ -234,10 +242,11 @@ static const uint kApertureGrilleMasks4K600TVL[kBGRAxis * kMaxApertureGrilleSize
 #define kRGB              kRed, kGreen, kBlue  
 #define kGBR              kGreen, kBlue, kRed  
 #define kBGR              kBlue, kGreen, kRed  
+#define kGRB              kGreen, kRed, kBlue
 
 static const uint kApertureGrilleMasks4K800TVL[kBGRAxis * kMaxApertureGrilleSize] = 
 { 
-   kBGR, kGBR, kRGB 
+   kBGR, kGBR, kRGB, kGRB 
 };
 
 #undef kMaxApertureGrilleSize 
@@ -245,6 +254,7 @@ static const uint kApertureGrilleMasks4K800TVL[kBGRAxis * kMaxApertureGrilleSize
 #undef kRGB            
 #undef kGBR            
 #undef kBGR            
+#undef kGRB
 
 // 1000TVL
 #define kMaxApertureGrilleSize       2
@@ -252,10 +262,11 @@ static const uint kApertureGrilleMasks4K800TVL[kBGRAxis * kMaxApertureGrilleSize
 #define kMG               kMagenta, kGreen  
 #define kYB               kYellow, kBlue  
 #define kGM               kGreen, kMagenta  
+#define kRC               kRed, kCyan
 
 static const uint kApertureGrilleMasks4K1000TVL[kBGRAxis * kMaxApertureGrilleSize] = 
 { 
-   kMG, kYB, kGM
+   kMG, kYB, kGM, kRC
 };
 
 #undef kMaxApertureGrilleSize  
@@ -263,6 +274,7 @@ static const uint kApertureGrilleMasks4K1000TVL[kBGRAxis * kMaxApertureGrilleSiz
 #undef kMG             
 #undef kYB             
 #undef kGM             
+#undef kRC
 
 
 // 8K 
@@ -273,10 +285,11 @@ static const uint kApertureGrilleMasks4K1000TVL[kBGRAxis * kMaxApertureGrilleSiz
 #define kRRRRGGGGBBBBX    kRed, kRed, kRed, kRed, kGreen, kGreen, kGreen, kGreen, kBlue, kBlue, kBlue, kBlue, kBlack  
 #define kRRRRBBBBGGGGX    kRed, kRed, kRed, kRed, kBlue, kBlue, kBlue, kBlue, kGreen, kGreen, kGreen, kGreen, kBlack  
 #define kBBBBGGGGRRRRX    kBlue, kBlue, kBlue, kBlue, kGreen, kGreen, kGreen, kGreen, kRed, kRed, kRed, kRed, kBlack  
+#define kBBBBRRRRGGGGX    kBlue, kBlue, kBlue, kBlue, kRed, kRed, kRed, kRed, kGreen, kGreen, kGreen, kGreen, kBlack
 
 static const uint kApertureGrilleMasks8K300TVL[kBGRAxis * kMaxApertureGrilleSize] = 
 { 
-   kRRRRGGGGBBBBX, kRRRRBBBBGGGGX, kBBBBGGGGRRRRX
+   kRRRRGGGGBBBBX, kRRRRBBBBGGGGX, kBBBBGGGGRRRRX, kBBBBRRRRGGGGX
 };
 
 #undef kMaxApertureGrilleSize 
@@ -284,6 +297,7 @@ static const uint kApertureGrilleMasks8K300TVL[kBGRAxis * kMaxApertureGrilleSize
 #undef kRRRRGGGGBBBBX  
 #undef kRRRRBBBBGGGGX  
 #undef kBBBBGGGGRRRRX  
+#undef kBBBBRRRRGGGGX
 
 // 600 TVL
 #define kMaxApertureGrilleSize       7
@@ -291,10 +305,11 @@ static const uint kApertureGrilleMasks8K300TVL[kBGRAxis * kMaxApertureGrilleSize
 #define kRRGGBBX          kRed, kRed, kGreen, kGreen, kBlue, kBlue, kBlack  
 #define kRRBBGGX          kRed, kRed, kBlue, kBlue, kGreen, kGreen, kBlack  
 #define kBBGGRRX          kBlue, kBlue, kGreen, kGreen, kRed, kRed, kBlack  
+#define kBBRRGGX          kBlue, kBlue, kRed, kRed, kGreen, kGreen, kBlack
 
 static const uint kApertureGrilleMasks8K600TVL[kBGRAxis * kMaxApertureGrilleSize] = 
 { 
-   kRRGGBBX, kRRBBGGX, kBBGGRRX 
+   kRRGGBBX, kRRBBGGX, kBBGGRRX, kBBRRGGX
 };
 
 #undef kMaxApertureGrilleSize 
@@ -302,6 +317,7 @@ static const uint kApertureGrilleMasks8K600TVL[kBGRAxis * kMaxApertureGrilleSize
 #undef kRRGGBBX        
 #undef kRRBBGGX       
 #undef kBBGGRRX        
+#undef kBBRRGGX
 
 // 800 TVL
 #define kMaxApertureGrilleSize       5
@@ -309,10 +325,11 @@ static const uint kApertureGrilleMasks8K600TVL[kBGRAxis * kMaxApertureGrilleSize
 #define kRYCBX            kRed, kYellow, kCyan, kBlue, kBlack  
 #define kRMCGX            kRed, kMagenta, kCyan, kGreen, kBlack  
 #define kBCYRX            kBlue, kCyan, kYellow, kRed, kBlack  
+#define kBMYGX            kBlue, kMagenta, kYellow, kGreen, kBlack 
 
 static const uint kApertureGrilleMasks8K800TVL[kBGRAxis * kMaxApertureGrilleSize] = 
 { 
-   kRYCBX, kRMCGX, kBCYRX
+   kRYCBX, kRMCGX, kBCYRX,  kBMYGX
 };
 
 #undef kMaxApertureGrilleSize 
@@ -320,6 +337,7 @@ static const uint kApertureGrilleMasks8K800TVL[kBGRAxis * kMaxApertureGrilleSize
 #undef kRYCBX          
 #undef kRMCGX          
 #undef kBCYRX          
+#undef kBMYGX
 
 // 1000 TVL
 #define kMaxApertureGrilleSize       4
@@ -327,10 +345,11 @@ static const uint kApertureGrilleMasks8K800TVL[kBGRAxis * kMaxApertureGrilleSize
 #define kRGBX             kRed, kGreen, kBlue, kBlack  
 #define kRBGX             kRed, kBlue, kGreen, kBlack  
 #define kBGRX             kBlue, kGreen, kRed, kBlack  
+#define kBRGX             kBlue, kRed, kGreen, kBlack  
 
 static const uint kApertureGrilleMasks8K1000TVL[kBGRAxis * kMaxApertureGrilleSize] = 
 { 
-   kRGBX, kRBGX, kBGRX 
+   kRGBX, kRBGX, kBGRX, kBRGX 
 };
 
 #undef kMaxApertureGrilleSize  
@@ -338,6 +357,7 @@ static const uint kApertureGrilleMasks8K1000TVL[kBGRAxis * kMaxApertureGrilleSiz
 #undef kRGBX           
 #undef kRBGX           
 #undef kBGRX            
+#undef kBRGX
 
 
 // SHADOW MASKS
@@ -364,13 +384,17 @@ static const float kShadowMaskSizeY[kResolutionAxis * kTVLAxis] = {   4.0f, 2.0f
 #define kGBBRRG              kGreen, kBlue, kBlue, kRed, kRed, kGreen  
 #define kRRGGBB              kRed, kRed, kGreen, kGreen, kBlue, kBlue  
 
+#define kRBBGGR              kRed, kBlue, kBlue, kGreen, kGreen, kRed
+#define kGGRRBB              kGreen, kGreen, kRed, kRed, kBlue, kBlue
+
 #define kGRRBBG_GRRBBG_BBGGRR_BBGGRR    kGRRBBG, kGRRBBG, kBBGGRR, kBBGGRR  
 #define kBRRGGB_BRRGGB_GGBBRR_GGBBRR    kBRRGGB, kBRRGGB, kGGBBRR, kGGBBRR  
 #define kGBBRRG_GBBRRG_RRGGBB_RRGGBB    kGBBRRG, kGBBRRG, kRRGGBB, kRRGGBB  
+#define kRBBGGR_RBBGGR_GGRRBB_GGRRBB    kRBBGGR, kRBBGGR, kGGRRBB, kGGRRBB
 
 static const uint kShadowMasks1080p300TVL[kBGRAxis * kMaxShadowMaskSizeY * kMaxShadowMaskSizeX]  = 
 {
-   kGRRBBG_GRRBBG_BBGGRR_BBGGRR, kBRRGGB_BRRGGB_GGBBRR_GGBBRR, kGBBRRG_GBBRRG_RRGGBB_RRGGBB        // 300 TVL
+   kGRRBBG_GRRBBG_BBGGRR_BBGGRR, kBRRGGB_BRRGGB_GGBBRR_GGBBRR, kGBBRRG_GBBRRG_RRGGBB_RRGGBB, kRBBGGR_RBBGGR_GGRRBB_GGRRBB        // 300 TVL
 };
 
 #undef kMaxShadowMaskSizeX 
@@ -385,9 +409,13 @@ static const uint kShadowMasks1080p300TVL[kBGRAxis * kMaxShadowMaskSizeY * kMaxS
 #undef kGBBRRG            
 #undef kRRGGBB            
 
+#undef kRBBGGR
+#undef kGGRRBB
+
 #undef kGRRBBG_GRRBBG_BBGGRR_BBGGRR  
 #undef kBRRGGB_BRRGGB_GGBBRR_GGBBRR  
 #undef kGBBRRG_GBBRRG_RRGGBB_RRGGBB 
+#undef kRBBGGR_RBBGGR_GGRRBB_GGRRBB
 
 
 // 600 TVL
@@ -400,13 +428,17 @@ static const uint kShadowMasks1080p300TVL[kBGRAxis * kMaxShadowMaskSizeY * kMaxS
 #define kYB                  kYellow, kBlue  
 #define kBY                  kBlue, kYellow  
 
+#define kRC                  kRed, kCyan
+#define kCR                  kCyan, kRed
+
 #define kMG_GM               kMG, kGM  
 #define kYB_BY               kYB, kBY  
 #define kGM_MG               kGM, kMG  
+#define kRC_CR               kRC, kCR
 
 static const uint kShadowMasks1080p600TVL[kBGRAxis * kMaxShadowMaskSizeY * kMaxShadowMaskSizeX]  = 
 {
-   kMG_GM, kYB_BY, kGM_MG                                                                          // 600 TVL
+   kMG_GM, kYB_BY, kGM_MG, kRC_CR                                                                          // 600 TVL
 };
 
 #undef kMaxShadowMaskSizeX 
@@ -418,9 +450,13 @@ static const uint kShadowMasks1080p600TVL[kBGRAxis * kMaxShadowMaskSizeY * kMaxS
 #undef kYB                
 #undef kBY           
 
+#undef kRC
+#undef kCR
+
 #undef kMG_GM             
 #undef kYB_BY             
 #undef kGM_MG             
+#undef kRC_CR
 
 // 800 TVL
 #define kMaxShadowMaskSizeX     1
@@ -431,13 +467,13 @@ static const uint kShadowMasks1080p600TVL[kBGRAxis * kMaxShadowMaskSizeY * kMaxS
 
 static const uint kShadowMasks1080p800TVL[kBGRAxis * kMaxShadowMaskSizeY * kMaxShadowMaskSizeX]  = 
 {
-   kW_W, kW_W, kW_W                                                                                // 800 TVL
+   kW_W, kW_W, kW_W, kW_W                                                                                // 800 TVL
 };
 
 // 1000 TVL
 static const uint kShadowMasks1080p1000TVL[kBGRAxis * kMaxShadowMaskSizeY * kMaxShadowMaskSizeX]  = 
 {
-   kW_W, kW_W, kW_W                                                                                // 1000 TVL
+   kW_W, kW_W, kW_W, kW_W                                                                                // 1000 TVL
 };
 
 #undef kMaxShadowMaskSizeX 
@@ -463,15 +499,20 @@ static const uint kShadowMasks1080p1000TVL[kBGRAxis * kMaxShadowMaskSizeY * kMax
 #define kGGBBBBRRRRGG        kGreen, kGreen, kBlue, kBlue, kBlue, kBlue, kRed, kRed, kRed, kRed, kGreen, kGreen  
 #define kRRRRGGGGBBBB        kRed, kRed, kRed, kRed, kGreen, kGreen, kGreen, kGreen, kBlue, kBlue, kBlue, kBlue  
 
+#define kRRBBBBGGGGRR        kRed, kRed, kBlue, kBlue, kBlue, kBlue, kGreen, kGreen, kGreen, kGreen, kRed, kRed
+#define kGGGGRRRRBBBB        kGreen, kGreen, kGreen, kGreen, kRed, kRed, kRed, kRed, kBlue, kBlue, kBlue, kBlue
+
 #define kGGRRRRBBBBGG_GGRRRRBBBBGG_GGRRRRBBBBGG_GGRRRRBBBBGG_BBBBGGGGRRRR_BBBBGGGGRRRR_BBBBGGGGRRRR_BBBBGGGGRRRR    kGGRRRRBBBBGG, kGGRRRRBBBBGG, kGGRRRRBBBBGG, kGGRRRRBBBBGG, kBBBBGGGGRRRR, kBBBBGGGGRRRR, kBBBBGGGGRRRR, kBBBBGGGGRRRR  
 #define kBBRRRRGGGGBB_BBRRRRGGGGBB_BBRRRRGGGGBB_BBRRRRGGGGBB_GGGGBBBBRRRR_GGGGBBBBRRRR_GGGGBBBBRRRR_GGGGBBBBRRRR    kBBRRRRGGGGBB, kBBRRRRGGGGBB, kBBRRRRGGGGBB, kBBRRRRGGGGBB, kGGGGBBBBRRRR, kGGGGBBBBRRRR, kGGGGBBBBRRRR, kGGGGBBBBRRRR  
 #define kGGBBBBRRRRGG_GGBBBBRRRRGG_GGBBBBRRRRGG_GGBBBBRRRRGG_RRRRGGGGBBBB_RRRRGGGGBBBB_RRRRGGGGBBBB_RRRRGGGGBBBB    kGGBBBBRRRRGG, kGGBBBBRRRRGG, kGGBBBBRRRRGG, kGGBBBBRRRRGG, kRRRRGGGGBBBB, kRRRRGGGGBBBB, kRRRRGGGGBBBB, kRRRRGGGGBBBB  
+#define kRRBBBBGGGGRR_RRBBBBGGGGRR_RRBBBBGGGGRR_RRBBBBGGGGRR_GGGGRRRRBBBB_GGGGRRRRBBBB_GGGGRRRRBBBB_GGGGRRRRBBBB    kRRBBBBGGGGRR, kRRBBBBGGGGRR, kRRBBBBGGGGRR, kRRBBBBGGGGRR, kGGGGRRRRBBBB, kGGGGRRRRBBBB, kGGGGRRRRBBBB, kGGGGRRRRBBBB
 
 static const uint kShadowMasks4K300TVL[kBGRAxis * kMaxShadowMaskSizeY * kMaxShadowMaskSizeX]  = 
 {
    kGGRRRRBBBBGG_GGRRRRBBBBGG_GGRRRRBBBBGG_GGRRRRBBBBGG_BBBBGGGGRRRR_BBBBGGGGRRRR_BBBBGGGGRRRR_BBBBGGGGRRRR, 
    kBBRRRRGGGGBB_BBRRRRGGGGBB_BBRRRRGGGGBB_BBRRRRGGGGBB_GGGGBBBBRRRR_GGGGBBBBRRRR_GGGGBBBBRRRR_GGGGBBBBRRRR,
-   kGGBBBBRRRRGG_GGBBBBRRRRGG_GGBBBBRRRRGG_GGBBBBRRRRGG_RRRRGGGGBBBB_RRRRGGGGBBBB_RRRRGGGGBBBB_RRRRGGGGBBBB                                                                                         
+   kGGBBBBRRRRGG_GGBBBBRRRRGG_GGBBBBRRRRGG_GGBBBBRRRRGG_RRRRGGGGBBBB_RRRRGGGGBBBB_RRRRGGGGBBBB_RRRRGGGGBBBB,
+   kRRBBBBGGGGRR_RRBBBBGGGGRR_RRBBBBGGGGRR_RRBBBBGGGGRR_GGGGRRRRBBBB_GGGGRRRRBBBB_GGGGRRRRBBBB_GGGGRRRRBBBB
 };
 
 #undef kMaxShadowMaskSizeX 
@@ -486,9 +527,13 @@ static const uint kShadowMasks4K300TVL[kBGRAxis * kMaxShadowMaskSizeY * kMaxShad
 #undef kGGBBBBRRRRGG      
 #undef kRRRRGGGGBBBB      
 
+#undef kRRBBBBGGGGRR
+#undef kGGGGRRRRBBBB
+
 #undef kGGRRRRBBBBGG_GGRRRRBBBBGG_GGRRRRBBBBGG_GGRRRRBBBBGG_BBBBGGGGRRRR_BBBBGGGGRRRR_BBBBGGGGRRRR_BBBBGGGGRRRR  
 #undef kBBRRRRGGGGBB_BBRRRRGGGGBB_BBRRRRGGGGBB_BBRRRRGGGGBB_GGGGBBBBRRRR_GGGGBBBBRRRR_GGGGBBBBRRRR_GGGGBBBBRRRR  
 #undef kGGBBBBRRRRGG_GGBBBBRRRRGG_GGBBBBRRRRGG_GGBBBBRRRRGG_RRRRGGGGBBBB_RRRRGGGGBBBB_RRRRGGGGBBBB_RRRRGGGGBBBB  
+#undef kRRBBBBGGGGRR_RRBBBBGGGGRR_RRBBBBGGGGRR_RRBBBBGGGGRR_GGGGRRRRBBBB_GGGGRRRRBBBB_GGGGRRRRBBBB_GGGGRRRRBBBB
 
 
 // 600 TVL
@@ -505,18 +550,23 @@ static const uint kShadowMasks4K300TVL[kBGRAxis * kMaxShadowMaskSizeY * kMaxShad
 #define kGBBRRG              kGreen, kBlue, kBlue, kRed, kRed, kGreen  
 #define kRRGGBB              kRed, kRed, kGreen, kGreen, kBlue, kBlue  
 
+#define kRBBGGR              kRed, kBlue, kBlue, kGreen, kGreen, kRed
+#define kGGRRBB              kGreen, kGreen, kRed, kRed, kBlue, kBlue
+
 #define kGRRBBG_GRRBBG_BBGGRR_BBGGRR    kGRRBBG, kGRRBBG, kBBGGRR, kBBGGRR  
 #define kBRRGGB_BRRGGB_GGBBRR_GGBBRR    kBRRGGB, kBRRGGB, kGGBBRR, kGGBBRR  
 #define kGBBRRG_GBBRRG_RRGGBB_RRGGBB    kGBBRRG, kGBBRRG, kRRGGBB, kRRGGBB  
+#define kRBBGGR_RBBGGR_GGRRBB_GGRRBB    kRBBGGR, kRBBGGR, kGGRRBB, kGGRRBB
 
 static const uint kShadowMasks4K600TVL[kBGRAxis * kMaxShadowMaskSizeY * kMaxShadowMaskSizeX]  = 
 {
-   kGRRBBG_GRRBBG_BBGGRR_BBGGRR, kBRRGGB_BRRGGB_GGBBRR_GGBBRR, kGBBRRG_GBBRRG_RRGGBB_RRGGBB
+   kGRRBBG_GRRBBG_BBGGRR_BBGGRR, kBRRGGB_BRRGGB_GGBBRR_GGBBRR, kGBBRRG_GBBRRG_RRGGBB_RRGGBB, kRBBGGR_RBBGGR_GGRRBB_GGRRBB
 };
 
 #undef kGRRBBG_GRRBBG_BBGGRR_BBGGRR  
 #undef kBRRGGB_BRRGGB_GGBBRR_GGBBRR  
 #undef kGBBRRG_GBBRRG_RRGGBB_RRGGBB 
+#undef kRBBGGR_RBBGGR_GGRRBB_GGRRBB
 
 #undef kMaxShadowMaskSizeX 
 #undef kMaxShadowMaskSizeY 
@@ -530,6 +580,9 @@ static const uint kShadowMasks4K600TVL[kBGRAxis * kMaxShadowMaskSizeY * kMaxShad
 #undef kGBBRRG            
 #undef kRRGGBB         
 
+#undef kRBBGGR
+#undef kGGRRBB
+
 
 // 800 TVL
 
@@ -542,19 +595,23 @@ static const uint kShadowMasks4K600TVL[kBGRAxis * kMaxShadowMaskSizeY * kMaxShad
 #define kYB                  kYellow, kBlue  
 #define kBY                  kBlue, kYellow  
 
+#define kRC                  kRed, kCyan
+#define kCR                  kCyan, kRed
+
 #define kMG_GM               kMG, kGM  
 #define kYB_BY               kYB, kBY  
 #define kGM_MG               kGM, kMG  
+#define kRC_CR               kRC, kCR
 
 static const uint kShadowMasks4K800TVL[kBGRAxis * kMaxShadowMaskSizeY * kMaxShadowMaskSizeX]  = 
 {
-   kMG_GM, kYB_BY, kGM_MG
+   kMG_GM, kYB_BY, kGM_MG, kRC_CR
 };
 
 // 1000 TVL
 static const uint kShadowMasks4K1000TVL[kBGRAxis * kMaxShadowMaskSizeY * kMaxShadowMaskSizeX]  = 
 {
-   kMG_GM, kYB_BY, kGM_MG
+   kMG_GM, kYB_BY, kGM_MG, kRC_CR
 };
 
 #undef kMaxShadowMaskSizeX 
@@ -568,9 +625,13 @@ static const uint kShadowMasks4K1000TVL[kBGRAxis * kMaxShadowMaskSizeY * kMaxSha
 #undef kYB                
 #undef kBY         
 
+#undef kRC
+#undef kCR
+
 #undef kMG_GM             
 #undef kYB_BY             
 #undef kGM_MG         
+#undef kRC_CR
 
 
 // 8K 
@@ -588,15 +649,20 @@ static const uint kShadowMasks4K1000TVL[kBGRAxis * kMaxShadowMaskSizeY * kMaxSha
 #define kGGBBBBRRRRGG        kGreen, kGreen, kBlue, kBlue, kBlue, kBlue, kRed, kRed, kRed, kRed, kGreen, kGreen  
 #define kRRRRGGGGBBBB        kRed, kRed, kRed, kRed, kGreen, kGreen, kGreen, kGreen, kBlue, kBlue, kBlue, kBlue  
 
+#define kRRBBBBGGGGRR        kRed, kRed, kBlue, kBlue, kBlue, kBlue, kGreen, kGreen, kGreen, kGreen, kRed, kRed
+#define kGGGGRRRRBBBB        kGreen, kGreen, kGreen, kGreen, kRed, kRed, kRed, kRed, kBlue, kBlue, kBlue, kBlue
+
 #define kGGRRRRBBBBGG_GGRRRRBBBBGG_GGRRRRBBBBGG_GGRRRRBBBBGG_BBBBGGGGRRRR_BBBBGGGGRRRR_BBBBGGGGRRRR_BBBBGGGGRRRR    kGGRRRRBBBBGG, kGGRRRRBBBBGG, kGGRRRRBBBBGG, kGGRRRRBBBBGG, kBBBBGGGGRRRR, kBBBBGGGGRRRR, kBBBBGGGGRRRR, kBBBBGGGGRRRR  
 #define kBBRRRRGGGGBB_BBRRRRGGGGBB_BBRRRRGGGGBB_BBRRRRGGGGBB_GGGGBBBBRRRR_GGGGBBBBRRRR_GGGGBBBBRRRR_GGGGBBBBRRRR    kBBRRRRGGGGBB, kBBRRRRGGGGBB, kBBRRRRGGGGBB, kBBRRRRGGGGBB, kGGGGBBBBRRRR, kGGGGBBBBRRRR, kGGGGBBBBRRRR, kGGGGBBBBRRRR  
 #define kGGBBBBRRRRGG_GGBBBBRRRRGG_GGBBBBRRRRGG_GGBBBBRRRRGG_RRRRGGGGBBBB_RRRRGGGGBBBB_RRRRGGGGBBBB_RRRRGGGGBBBB    kGGBBBBRRRRGG, kGGBBBBRRRRGG, kGGBBBBRRRRGG, kGGBBBBRRRRGG, kRRRRGGGGBBBB, kRRRRGGGGBBBB, kRRRRGGGGBBBB, kRRRRGGGGBBBB  
+#define kRRBBBBGGGGRR_RRBBBBGGGGRR_RRBBBBGGGGRR_RRBBBBGGGGRR_GGGGRRRRBBBB_GGGGRRRRBBBB_GGGGRRRRBBBB_GGGGRRRRBBBB    kRRBBBBGGGGRR, kRRBBBBGGGGRR, kRRBBBBGGGGRR, kRRBBBBGGGGRR, kGGGGRRRRBBBB, kGGGGRRRRBBBB, kGGGGRRRRBBBB, kGGGGRRRRBBBB
 
 static const uint kShadowMasks8K300TVL[kBGRAxis * kMaxShadowMaskSizeY * kMaxShadowMaskSizeX]  = 
 {
    kGGRRRRBBBBGG_GGRRRRBBBBGG_GGRRRRBBBBGG_GGRRRRBBBBGG_BBBBGGGGRRRR_BBBBGGGGRRRR_BBBBGGGGRRRR_BBBBGGGGRRRR,
    kBBRRRRGGGGBB_BBRRRRGGGGBB_BBRRRRGGGGBB_BBRRRRGGGGBB_GGGGBBBBRRRR_GGGGBBBBRRRR_GGGGBBBBRRRR_GGGGBBBBRRRR,
-   kGGBBBBRRRRGG_GGBBBBRRRRGG_GGBBBBRRRRGG_GGBBBBRRRRGG_RRRRGGGGBBBB_RRRRGGGGBBBB_RRRRGGGGBBBB_RRRRGGGGBBBB                    
+   kGGBBBBRRRRGG_GGBBBBRRRRGG_GGBBBBRRRRGG_GGBBBBRRRRGG_RRRRGGGGBBBB_RRRRGGGGBBBB_RRRRGGGGBBBB_RRRRGGGGBBBB,
+   kRRBBBBGGGGRR_RRBBBBGGGGRR_RRBBBBGGGGRR_RRBBBBGGGGRR_GGGGRRRRBBBB_GGGGRRRRBBBB_GGGGRRRRBBBB_GGGGRRRRBBBB
 };
 
 // 600 TVL
@@ -604,7 +670,8 @@ static const uint kShadowMasks8K600TVL[kBGRAxis * kMaxShadowMaskSizeY * kMaxShad
 {
    kGGRRRRBBBBGG_GGRRRRBBBBGG_GGRRRRBBBBGG_GGRRRRBBBBGG_BBBBGGGGRRRR_BBBBGGGGRRRR_BBBBGGGGRRRR_BBBBGGGGRRRR, 
    kBBRRRRGGGGBB_BBRRRRGGGGBB_BBRRRRGGGGBB_BBRRRRGGGGBB_GGGGBBBBRRRR_GGGGBBBBRRRR_GGGGBBBBRRRR_GGGGBBBBRRRR,
-   kGGBBBBRRRRGG_GGBBBBRRRRGG_GGBBBBRRRRGG_GGBBBBRRRRGG_RRRRGGGGBBBB_RRRRGGGGBBBB_RRRRGGGGBBBB_RRRRGGGGBBBB
+   kGGBBBBRRRRGG_GGBBBBRRRRGG_GGBBBBRRRRGG_GGBBBBRRRRGG_RRRRGGGGBBBB_RRRRGGGGBBBB_RRRRGGGGBBBB_RRRRGGGGBBBB,
+   kRRBBBBGGGGRR_RRBBBBGGGGRR_RRBBBBGGGGRR_RRBBBBGGGGRR_GGGGRRRRBBBB_GGGGRRRRBBBB_GGGGRRRRBBBB_GGGGRRRRBBBB
 };
 
 #undef kMaxShadowMaskSizeX 
@@ -622,6 +689,7 @@ static const uint kShadowMasks8K600TVL[kBGRAxis * kMaxShadowMaskSizeY * kMaxShad
 #undef kGGRRRRBBBBGG_GGRRRRBBBBGG_GGRRRRBBBBGG_GGRRRRBBBBGG_BBBBGGGGRRRR_BBBBGGGGRRRR_BBBBGGGGRRRR_BBBBGGGGRRRR  
 #undef kBBRRRRGGGGBB_BBRRRRGGGGBB_BBRRRRGGGGBB_BBRRRRGGGGBB_GGGGBBBBRRRR_GGGGBBBBRRRR_GGGGBBBBRRRR_GGGGBBBBRRRR  
 #undef kGGBBBBRRRRGG_GGBBBBRRRRGG_GGBBBBRRRRGG_GGBBBBRRRRGG_RRRRGGGGBBBB_RRRRGGGGBBBB_RRRRGGGGBBBB_RRRRGGGGBBBB  
+#undef kRRBBBBGGGGRR_RRBBBBGGGGRR_RRBBBBGGGGRR_RRBBBBGGGGRR_GGGGRRRRBBBB_GGGGRRRRBBBB_GGGGRRRRBBBB_GGGGRRRRBBBB
 
 // 800 TVL
 #define kMaxShadowMaskSizeX     6
@@ -636,19 +704,23 @@ static const uint kShadowMasks8K600TVL[kBGRAxis * kMaxShadowMaskSizeY * kMaxShad
 #define kGBBRRG              kGreen, kBlue, kBlue, kRed, kRed, kGreen  
 #define kRRGGBB              kRed, kRed, kGreen, kGreen, kBlue, kBlue  
 
+#define kRBBGGR              kRed, kBlue, kBlue, kGreen, kGreen, kRed
+#define kGGRRBB              kGreen, kGreen, kRed, kRed, kBlue, kBlue
+
 #define kGRRBBG_GRRBBG_BBGGRR_BBGGRR    kGRRBBG, kGRRBBG, kBBGGRR, kBBGGRR  
 #define kBRRGGB_BRRGGB_GGBBRR_GGBBRR    kBRRGGB, kBRRGGB, kGGBBRR, kGGBBRR  
 #define kGBBRRG_GBBRRG_RRGGBB_RRGGBB    kGBBRRG, kGBBRRG, kRRGGBB, kRRGGBB  
+#define kRBBGGR_RBBGGR_GGRRBB_GGRRBB    kRBBGGR, kRBBGGR, kGGRRBB, kGGRRBB
 
 static const uint kShadowMasks8K800TVL[kBGRAxis * kMaxShadowMaskSizeY * kMaxShadowMaskSizeX]  = 
 {
-   kGRRBBG_GRRBBG_BBGGRR_BBGGRR, kBRRGGB_BRRGGB_GGBBRR_GGBBRR, kGBBRRG_GBBRRG_RRGGBB_RRGGBB
+   kGRRBBG_GRRBBG_BBGGRR_BBGGRR, kBRRGGB_BRRGGB_GGBBRR_GGBBRR, kGBBRRG_GBBRRG_RRGGBB_RRGGBB, kRBBGGR_RBBGGR_GGRRBB_GGRRBB
 };
 
 // 1000 TVL
 static const uint kShadowMasks8K1000TVL[kBGRAxis * kMaxShadowMaskSizeY * kMaxShadowMaskSizeX]  = 
 {
-   kGRRBBG_GRRBBG_BBGGRR_BBGGRR, kBRRGGB_BRRGGB_GGBBRR_GGBBRR, kGBBRRG_GBBRRG_RRGGBB_RRGGBB
+   kGRRBBG_GRRBBG_BBGGRR_BBGGRR, kBRRGGB_BRRGGB_GGBBRR_GGBBRR, kGBBRRG_GBBRRG_RRGGBB_RRGGBB, kRBBGGR_RBBGGR_GGRRBB_GGRRBB
 };
 
 #undef kMaxShadowMaskSizeX 
@@ -663,9 +735,13 @@ static const uint kShadowMasks8K1000TVL[kBGRAxis * kMaxShadowMaskSizeY * kMaxSha
 #undef kGBBRRG            
 #undef kRRGGBB         
 
+#undef kRBBGGR
+#undef kGGRRBB
+
 #undef kGRRBBG_GRRBBG_BBGGRR_BBGGRR  
 #undef kBRRGGB_BRRGGB_GGBBRR_GGBBRR  
 #undef kGBBRRG_GBBRRG_RRGGBB_RRGGBB 
+#undef kRBBGGR_RBBGGR_GGRRBB_GGRRBB
 
 // SLOT MASKS
 
@@ -687,14 +763,16 @@ static const float kSlotMaskSizeY[kResolutionAxis * kTVLAxis] = {   4.0f, 4.0f, 
 #define kRGBX       kRed, kGreen, kBlue, kBlack  
 #define kRBGX       kRed, kBlue, kGreen, kBlack  
 #define kBGRX       kBlue, kGreen, kRed, kBlack  
+#define kBRGX       kBlue, kRed, kGreen, kBlack
 
 #define kRGBXRGBX_RGBXXXXX_RGBXRGBX_XXXXRGBX       kRGBX, kRGBX  ,   kRGBX, kXXXX  ,   kRGBX, kRGBX  ,   kXXXX, kRGBX    
 #define kRBGXRBGX_RBGXXXXX_RBGXRBGX_XXXXRBGX       kRBGX, kRBGX  ,   kRBGX, kXXXX  ,   kRBGX, kRBGX  ,   kXXXX, kRBGX    
 #define kBGRXBGRX_BGRXXXXX_BGRXBGRX_XXXXBGRX       kBGRX, kBGRX  ,   kBGRX, kXXXX  ,   kBGRX, kBGRX  ,   kXXXX, kBGRX    
+#define kBRGXBRGX_BRGXXXXX_BRGXBRGX_XXXXBRGX       kBRGX, kBRGX  ,   kBRGX, kXXXX  ,   kBRGX, kBRGX  ,   kXXXX, kBRGX
 
 static const uint kSlotMasks1080p300TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX * kMaxSlotMaskSize] = 
 {
-   kRGBXRGBX_RGBXXXXX_RGBXRGBX_XXXXRGBX, kRBGXRBGX_RBGXXXXX_RBGXRBGX_XXXXRBGX, kBGRXBGRX_BGRXXXXX_BGRXBGRX_XXXXBGRX                                                                                       
+   kRGBXRGBX_RGBXXXXX_RGBXRGBX_XXXXRGBX, kRBGXRBGX_RBGXXXXX_RBGXRBGX_XXXXRBGX, kBGRXBGRX_BGRXXXXX_BGRXBGRX_XXXXBGRX, kBRGXBRGX_BRGXXXXX_BRGXBRGX_XXXXBRGX                                                                                       
 };
 
 #undef kMaxSlotMaskSize  
@@ -705,10 +783,12 @@ static const uint kSlotMasks1080p300TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX
 #undef kRGBX     
 #undef kRBGX
 #undef kBGRX     
+#undef kBRGX
 
 #undef kRGBXRGBX_RGBXXXXX_RGBXRGBX_XXXXRGBX   
 #undef kRBGXRBGX_RBGXXXXX_RBGXRBGX_XXXXRBGX   
 #undef kBGRXBGRX_BGRXXXXX_BGRXBGRX_XXXXBGRX     
+#undef kBRGXBRGX_BRGXXXXX_BRGXBRGX_XXXXBRGX
 
 
 // 600 TVL
@@ -720,14 +800,16 @@ static const uint kSlotMasks1080p300TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX
 #define kMG         kMagenta, kGreen  
 #define kYB         kYellow, kBlue  
 #define kGM         kGreen, kMagenta  
+#define kRC         kRed, kCyan
 
 #define kMGMG_MGXX_MGMG_XXMG       kMG, kMG  ,   kMG, kXX  ,   kMG, kMG  ,   kXX, kMG    
 #define kYBYB_YBXX_YBYB_XXYB       kYB, kYB  ,   kYB, kXX  ,   kYB, kYB  ,   kXX, kYB    
 #define kGMGM_GMXX_GMGM_XXGM       kGM, kGM  ,   kGM, kXX  ,   kGM, kGM  ,   kXX, kGM    
+#define kRCRC_RCXX_RCRC_XXRC       kRC, kRC  ,   kRC, kXX  ,   kRC, kRC  ,   kXX, kRC
 
 static const uint kSlotMasks1080p600TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX * kMaxSlotMaskSize] = 
 {
-   kMGMG_MGXX_MGMG_XXMG, kYBYB_YBXX_YBYB_XXYB, kGMGM_GMXX_GMGM_XXGM
+   kMGMG_MGXX_MGMG_XXMG, kYBYB_YBXX_YBYB_XXYB, kGMGM_GMXX_GMGM_XXGM, kRCRC_RCXX_RCRC_XXRC
 };
 
 #undef kMaxSlotMaskSize  
@@ -738,10 +820,12 @@ static const uint kSlotMasks1080p600TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX
 #undef kMG     
 #undef kYB  
 #undef kGM        
+#undef kRC
 
 #undef kMGMG_MGXX_MGMG_XXMG  
 #undef kYBYB_YBXX_YBYB_XXYB   
 #undef kGMGM_GMXX_GMGM_XXGM  
+#undef kRCRC_RCXX_RCRC_XXRC
 
 
 // 800 TVL
@@ -755,13 +839,13 @@ static const uint kSlotMasks1080p600TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX
 
 static const uint kSlotMasks1080p800TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX * kMaxSlotMaskSize] = 
 {
-   kW_W_W_W, kW_W_W_W, kW_W_W_W
+   kW_W_W_W, kW_W_W_W, kW_W_W_W, kW_W_W_W
 };
 
 // 1000 TVL
 static const uint kSlotMasks1080p1000TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX * kMaxSlotMaskSize] = 
 {
-   kW_W_W_W, kW_W_W_W, kW_W_W_W 
+   kW_W_W_W, kW_W_W_W, kW_W_W_W, kW_W_W_W 
 };
 
 #undef kMaxSlotMaskSize  
@@ -784,14 +868,16 @@ static const uint kSlotMasks1080p1000TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSize
 #define kRRGGBBX    kRed, kRed, kGreen, kGreen, kBlue, kBlue, kBlack  
 #define kRRBBGGX    kRed, kRed, kBlue, kBlue, kGreen, kGreen, kBlack  
 #define kBBGGRRX    kBlue, kBlue, kGreen, kGreen, kRed, kRed, kBlack  
+#define kBBRRGGX    kBlue, kBlue, kRed, kRed, kGreen, kGreen, kBlack
 
 #define kRRGGBBXRRGGBBX_RRGGBBXRRGGBBX_RRGGBBXXXXX_RRGGBBXRRGGBBX_RRGGBBXRRGGBBX_XXXXRRGGBBX       kRRGGBBX, kRRGGBBX  ,   kRRGGBBX, kRRGGBBX  ,   kRRGGBBX, kRRGGBBX  ,   kRRGGBBX, kXXXX  ,   kRRGGBBX, kRRGGBBX  ,   kRRGGBBX, kRRGGBBX  ,   kRRGGBBX, kRRGGBBX  ,   kXXXX, kRRGGBBX    
 #define kRRBBGGXRRBBGGX_RRBBGGXRRBBGGX_RRBBGGXXXXX_RRBBGGXRRBBGGX_RRBBGGXRRBBGGX_XXXXRRBBGGX       kRRBBGGX, kRRBBGGX  ,   kRRBBGGX, kRRBBGGX  ,   kRRBBGGX, kRRBBGGX  ,   kRRBBGGX, kXXXX  ,   kRRBBGGX, kRRBBGGX  ,   kRRBBGGX, kRRBBGGX  ,   kRRBBGGX, kRRBBGGX  ,   kXXXX, kRRBBGGX    
 #define kBBGGRRXBBGGRRX_BBGGRRXBBGGRRX_BBGGRRXXXXX_BBGGRRXBBGGRRX_BBGGRRXBBGGRRX_XXXXBBGGRRX       kBBGGRRX, kBBGGRRX  ,   kBBGGRRX, kBBGGRRX  ,   kBBGGRRX, kBBGGRRX  ,   kBBGGRRX, kXXXX  ,   kBBGGRRX, kBBGGRRX  ,   kBBGGRRX, kBBGGRRX  ,   kBBGGRRX, kBBGGRRX  ,   kXXXX, kBBGGRRX    
+#define kBBRRGGXBBRRGGX_BBRRGGXBBRRGGX_BBRRGGXXXXX_BBRRGGXBBRRGGX_BBRRGGXBBRRGGX_XXXXBBRRGGX       kBBRRGGX, kBBRRGGX  ,   kBBRRGGX, kBBRRGGX  ,   kBBRRGGX, kBBRRGGX  ,   kBBRRGGX, kXXXX  ,   kBBRRGGX, kBBRRGGX  ,   kBBRRGGX, kBBRRGGX  ,   kBBRRGGX, kBBRRGGX  ,   kXXXX, kBBRRGGX
 
 static const uint kSlotMasks4K300TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX * kMaxSlotMaskSize] = 
 {
-   kRRGGBBXRRGGBBX_RRGGBBXRRGGBBX_RRGGBBXXXXX_RRGGBBXRRGGBBX_RRGGBBXRRGGBBX_XXXXRRGGBBX, kRRBBGGXRRBBGGX_RRBBGGXRRBBGGX_RRBBGGXXXXX_RRBBGGXRRBBGGX_RRBBGGXRRBBGGX_XXXXRRBBGGX, kBBGGRRXBBGGRRX_BBGGRRXBBGGRRX_BBGGRRXXXXX_BBGGRRXBBGGRRX_BBGGRRXBBGGRRX_XXXXBBGGRRX
+   kRRGGBBXRRGGBBX_RRGGBBXRRGGBBX_RRGGBBXXXXX_RRGGBBXRRGGBBX_RRGGBBXRRGGBBX_XXXXRRGGBBX, kRRBBGGXRRBBGGX_RRBBGGXRRBBGGX_RRBBGGXXXXX_RRBBGGXRRBBGGX_RRBBGGXRRBBGGX_XXXXRRBBGGX, kBBGGRRXBBGGRRX_BBGGRRXBBGGRRX_BBGGRRXXXXX_BBGGRRXBBGGRRX_BBGGRRXBBGGRRX_XXXXBBGGRRX, kBBRRGGXBBRRGGX_BBRRGGXBBRRGGX_BBRRGGXXXXX_BBRRGGXBBRRGGX_BBRRGGXBBRRGGX_XXXXBBRRGGX
 };
 
 #undef kMaxSlotMaskSize   
@@ -802,10 +888,12 @@ static const uint kSlotMasks4K300TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX * 
 #undef kRRGGBBX  
 #undef kRRBBGGX  
 #undef kBBGGRRX 
+#undef kBBRRGGX
 
 #undef kRRGGBBXRRGGBBX_RRGGBBXRRGGBBX_RRGGBBXXXXX_RRGGBBXRRGGBBX_RRGGBBXRRGGBBX_XXXXRRGGBBX   
 #undef kRRBBGGXRRBBGGX_RRBBGGXRRBBGGX_RRBBGGXXXXX_RRBBGGXRRBBGGX_RRBBGGXRRBBGGX_XXXXRRBBGGX   
 #undef kBBGGRRXBBGGRRX_BBGGRRXBBGGRRX_BBGGRRXXXXX_BBGGRRXBBGGRRX_BBGGRRXBBGGRRX_XXXXBBGGRRX   
+#undef kBBRRGGXBBRRGGX_BBRRGGXBBRRGGX_BBRRGGXXXXX_BBRRGGXBBRRGGX_BBRRGGXBBRRGGX_XXXXBBRRGGX
 
 
 // 600 TVL
@@ -817,14 +905,16 @@ static const uint kSlotMasks4K300TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX * 
 #define kRGBX       kRed, kGreen, kBlue, kBlack  
 #define kRBGX       kRed, kBlue, kGreen, kBlack  
 #define kBGRX       kBlue, kGreen, kRed, kBlack  
+#define kBRGX       kBlue, kRed, kGreen, kBlack
 
 #define kRGBXRGBX_RGBXXXXX_RGBXRGBX_XXXXRGBX       kRGBX, kRGBX  ,   kRGBX, kRGBX  ,   kRGBX, kXXXX  ,   kRGBX, kRGBX  ,   kRGBX, kRGBX  ,   kXXXX, kRGBX   
 #define kRBGXRBGX_RBGXXXXX_RBGXRBGX_XXXXRBGX       kRBGX, kRBGX  ,   kRBGX, kRBGX  ,   kRBGX, kXXXX  ,   kRBGX, kRBGX  ,   kRBGX, kRBGX  ,   kXXXX, kRBGX   
 #define kBGRXBGRX_BGRXXXXX_BGRXBGRX_XXXXBGRX       kBGRX, kBGRX  ,   kBGRX, kBGRX  ,   kBGRX, kXXXX  ,   kBGRX, kBGRX  ,   kBGRX, kBGRX  ,   kXXXX, kBGRX   
+#define kBRGXBRGX_BRGXXXXX_BRGXBRGX_XXXXBRGX       kBRGX, kBRGX  ,   kBRGX, kXXXX  ,   kBRGX, kBRGX  ,   kXXXX, kBRGX  ,   kBRGX, kBRGX  ,   kXXXX, kBRGX
 
 static const uint kSlotMasks4K600TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX * kMaxSlotMaskSize] = 
 {
-   kRGBXRGBX_RGBXXXXX_RGBXRGBX_XXXXRGBX, kRBGXRBGX_RBGXXXXX_RBGXRBGX_XXXXRBGX, kBGRXBGRX_BGRXXXXX_BGRXBGRX_XXXXBGRX
+   kRGBXRGBX_RGBXXXXX_RGBXRGBX_XXXXRGBX, kRBGXRBGX_RBGXXXXX_RBGXRBGX_XXXXRBGX, kBGRXBGRX_BGRXXXXX_BGRXBGRX_XXXXBGRX, kBRGXBRGX_BRGXXXXX_BRGXBRGX_XXXXBRGX
 };
 
 #undef kMaxSlotMaskSize   
@@ -835,10 +925,12 @@ static const uint kSlotMasks4K600TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX * 
 #undef kRGBX     
 #undef kRBGX
 #undef kBGRX
+#undef kBRGX
 
 #undef kRGBXRGBX_RGBXXXXX_RGBXRGBX_XXXXRGBX   
 #undef kRBGXRBGX_RBGXXXXX_RBGXRBGX_XXXXRBGX   
 #undef kBGRXBGRX_BGRXXXXX_BGRXBGRX_XXXXBGRX   
+#undef kBRGXBRGX_BRGXXXXX_BRGXBRGX_XXXXBRGX
 
 
 // 800 TVL
@@ -850,14 +942,16 @@ static const uint kSlotMasks4K600TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX * 
 #define kBGR        kBlue, kGreen, kRed  
 #define kGBR        kGreen, kBlue, kRed  
 #define kRGB        kRed, kGreen, kBlue  
+#define kGRB        kGreen, kRed, kBlue
 
 #define kBGRBGR_BGRXXX_BGRBGR_XXXBGR       kBGR, kBGR  ,   kBGR, kXXXX  ,   kBGR, kBGR  ,   kXXXX, kBGR    
 #define kGBRGBR_GBRXXX_GBRGBR_XXXGBR       kGBR, kGBR  ,   kGBR, kXXXX  ,   kGBR, kGBR  ,   kXXXX, kGBR    
 #define kRGBRGB_RGBXXX_RGBRGB_XXXRGB       kRGB, kRGB  ,   kRGB, kXXXX  ,   kRGB, kRGB  ,   kXXXX, kRGB    
+#define kGRBGRB_GRBXXX_GRBGRB_XXXGRB       kGRB, kGRB  ,   kGRB, kXXXX  ,   kGRB, kGRB  ,   kXXXX, kGRB
 
 static const uint kSlotMasks4K800TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX * kMaxSlotMaskSize] = 
 {
-   kBGRBGR_BGRXXX_BGRBGR_XXXBGR, kGBRGBR_GBRXXX_GBRGBR_XXXGBR, kRGBRGB_RGBXXX_RGBRGB_XXXRGB
+   kBGRBGR_BGRXXX_BGRBGR_XXXBGR, kGBRGBR_GBRXXX_GBRGBR_XXXGBR, kRGBRGB_RGBXXX_RGBRGB_XXXRGB, kGRBGRB_GRBXXX_GRBGRB_XXXGRB
 };
 
 #undef kMaxSlotMaskSize   
@@ -868,10 +962,12 @@ static const uint kSlotMasks4K800TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX * 
 #undef kBGR    
 #undef kGBR 
 #undef kRGB      
+#undef kGRB
 
 #undef kBGRBGR_BGRXXX_BGRBGR_XXXBGR   
 #undef kGBRGBR_GBRXXX_GBRGBR_XXXGBR   
 #undef kRGBRGB_RGBXXX_RGBRGB_XXXRGB   
+#undef kGRBGRB_GRBXXX_GRBGRB_XXXGRB
 
 
 // 1000 TVL
@@ -883,14 +979,17 @@ static const uint kSlotMasks4K800TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX * 
 #define kMG         kMagenta, kGreen  
 #define kYB         kYellow, kBlue  
 #define kGM         kGreen, kMagenta  
+#define kRC         kRed, kCyan
 
 #define kMGMG_MGXX_MGMG_XXMG       kMG, kMG  ,   kMG, kXX  ,   kMG, kMG  ,   kXX, kMG    
 #define kYBYB_YBXX_YBYB_XXYB       kYB, kYB  ,   kYB, kXX  ,   kYB, kYB  ,   kXX, kYB    
 #define kGMGM_GMXX_GMGM_XXGM       kGM, kGM  ,   kGM, kXX  ,   kGM, kGM  ,   kXX, kGM    
+#define kRCRC_RCXX_RCRC_XXRC       kRC, kRC  ,   kRC, kXX  ,   kRC, kRC  ,   kXX, kRC
+
 
 static const uint kSlotMasks4K1000TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX * kMaxSlotMaskSize] = 
 {
-   kMGMG_MGXX_MGMG_XXMG, kYBYB_YBXX_YBYB_XXYB, kGMGM_GMXX_GMGM_XXGM
+   kMGMG_MGXX_MGMG_XXMG, kYBYB_YBXX_YBYB_XXYB, kGMGM_GMXX_GMGM_XXGM, kRCRC_RCXX_RCRC_XXRC
 };
 
 #undef kMaxSlotMaskSize   
@@ -901,10 +1000,12 @@ static const uint kSlotMasks4K1000TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX *
 #undef kMG     
 #undef kYB  
 #undef kGM        
+#undef kRC
 
 #undef kMGMG_MGXX_MGMG_XXMG  
 #undef kYBYB_YBXX_YBYB_XXYB   
 #undef kGMGM_GMXX_GMGM_XXGM   
+#undef kRCRC_RCXX_RCRC_XXRC
 #undef kBBGGRRXBBGGRRX_BBGGRRXBBGGRRX_BBGGRRXXXXX_BBGGRRXBBGGRRX_BBGGRRXBBGGRRX_XXXXBBGGRRX   
 
 
@@ -919,20 +1020,22 @@ static const uint kSlotMasks4K1000TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX *
 #define kRRGGBBX    kRed, kRed, kGreen, kGreen, kBlue, kBlue, kBlack  
 #define kRRBBGGX    kRed, kRed, kBlue, kBlue, kGreen, kGreen, kBlack  
 #define kBBGGRRX    kBlue, kBlue, kGreen, kGreen, kRed, kRed, kBlack  
+#define kBBRRGGX    kBlue, kBlue, kRed, kRed, kGreen, kGreen, kBlack
 
 #define kRRGGBBXRRGGBBX_RRGGBBXRRGGBBX_RRGGBBXXXXX_RRGGBBXRRGGBBX_RRGGBBXRRGGBBX_XXXXRRGGBBX       kRRGGBBX, kRRGGBBX  ,   kRRGGBBX, kRRGGBBX  ,   kRRGGBBX, kXXXX  ,   kRRGGBBX, kRRGGBBX  ,   kRRGGBBX, kRRGGBBX  ,   kXXXX, kRRGGBBX    
 #define kRRBBGGXRRBBGGX_RRBBGGXRRBBGGX_RRBBGGXXXXX_RRBBGGXRRBBGGX_RRBBGGXRRBBGGX_XXXXRRBBGGX       kRRBBGGX, kRRBBGGX  ,   kRRBBGGX, kRRBBGGX  ,   kRRBBGGX, kXXXX  ,   kRRBBGGX, kRRBBGGX  ,   kRRBBGGX, kRRBBGGX  ,   kXXXX, kRRBBGGX    
 #define kBBGGRRXBBGGRRX_BBGGRRXBBGGRRX_BBGGRRXXXXX_BBGGRRXBBGGRRX_BBGGRRXBBGGRRX_XXXXBBGGRRX       kBBGGRRX, kBBGGRRX  ,   kBBGGRRX, kBBGGRRX  ,   kBBGGRRX, kXXXX  ,   kBBGGRRX, kBBGGRRX  ,   kBBGGRRX, kBBGGRRX  ,   kXXXX, kBBGGRRX    
+#define kBBRRGGXBBRRGGX_BBRRGGXBBRRGGX_BBRRGGXXXXX_BBRRGGXBBRRGGX_BBRRGGXBBRRGGX_XXXXBBRRGGX       kBBRRGGX, kBBRRGGX  ,   kBBRRGGX, kBBRRGGX  ,   kBBRRGGX, kXXXX  ,   kBBRRGGX, kBBRRGGX  ,   kBBRRGGX, kBBRRGGX  ,   kXXXX, kBBRRGGX
 
 static const uint kSlotMasks8K300TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX * kMaxSlotMaskSize] = 
 {
-   kRRGGBBXRRGGBBX_RRGGBBXRRGGBBX_RRGGBBXXXXX_RRGGBBXRRGGBBX_RRGGBBXRRGGBBX_XXXXRRGGBBX, kRRBBGGXRRBBGGX_RRBBGGXRRBBGGX_RRBBGGXXXXX_RRBBGGXRRBBGGX_RRBBGGXRRBBGGX_XXXXRRBBGGX, kBBGGRRXBBGGRRX_BBGGRRXBBGGRRX_BBGGRRXXXXX_BBGGRRXBBGGRRX_BBGGRRXBBGGRRX_XXXXBBGGRRX 
+   kRRGGBBXRRGGBBX_RRGGBBXRRGGBBX_RRGGBBXXXXX_RRGGBBXRRGGBBX_RRGGBBXRRGGBBX_XXXXRRGGBBX, kRRBBGGXRRBBGGX_RRBBGGXRRBBGGX_RRBBGGXXXXX_RRBBGGXRRBBGGX_RRBBGGXRRBBGGX_XXXXRRBBGGX, kBBGGRRXBBGGRRX_BBGGRRXBBGGRRX_BBGGRRXXXXX_BBGGRRXBBGGRRX_BBGGRRXBBGGRRX_XXXXBBGGRRX, kBBRRGGXBBRRGGX_BBRRGGXBBRRGGX_BBRRGGXXXXX_BBRRGGXBBRRGGX_BBRRGGXBBRRGGX_XXXXBBRRGGX 
 };
 
 // 600 TVL
 static const uint kSlotMasks8K600TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX * kMaxSlotMaskSize] = 
 {
-   kRRGGBBXRRGGBBX_RRGGBBXRRGGBBX_RRGGBBXXXXX_RRGGBBXRRGGBBX_RRGGBBXRRGGBBX_XXXXRRGGBBX, kRRBBGGXRRBBGGX_RRBBGGXRRBBGGX_RRBBGGXXXXX_RRBBGGXRRBBGGX_RRBBGGXRRBBGGX_XXXXRRBBGGX, kBBGGRRXBBGGRRX_BBGGRRXBBGGRRX_BBGGRRXXXXX_BBGGRRXBBGGRRX_BBGGRRXBBGGRRX_XXXXBBGGRRX 
+   kRRGGBBXRRGGBBX_RRGGBBXRRGGBBX_RRGGBBXXXXX_RRGGBBXRRGGBBX_RRGGBBXRRGGBBX_XXXXRRGGBBX, kRRBBGGXRRBBGGX_RRBBGGXRRBBGGX_RRBBGGXXXXX_RRBBGGXRRBBGGX_RRBBGGXRRBBGGX_XXXXRRBBGGX, kBBGGRRXBBGGRRX_BBGGRRXBBGGRRX_BBGGRRXXXXX_BBGGRRXBBGGRRX_BBGGRRXBBGGRRX_XXXXBBGGRRX, kBBRRGGXBBRRGGX_BBRRGGXBBRRGGX_BBRRGGXXXXX_BBRRGGXBBRRGGX_BBRRGGXBBRRGGX_XXXXBBRRGGX 
 };
 
 #undef kMaxSlotMaskSize   
@@ -943,10 +1046,12 @@ static const uint kSlotMasks8K600TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX * 
 #undef kRRGGBBX  
 #undef kRRBBGGX  
 #undef kBBGGRRX 
+#undef kBBRRGGX
 
 #undef kRRGGBBXRRGGBBX_RRGGBBXRRGGBBX_RRGGBBXXXXX_RRGGBBXRRGGBBX_RRGGBBXRRGGBBX_XXXXRRGGBBX   
 #undef kRRBBGGXRRBBGGX_RRBBGGXRRBBGGX_RRBBGGXXXXX_RRBBGGXRRBBGGX_RRBBGGXRRBBGGX_XXXXRRBBGGX   
 #undef kBBGGRRXBBGGRRX_BBGGRRXBBGGRRX_BBGGRRXXXXX_BBGGRRXBBGGRRX_BBGGRRXBBGGRRX_XXXXBBGGRRX   
+#undef kBBRRGGXBBRRGGX_BBRRGGXBBRRGGX_BBRRGGXXXXX_BBRRGGXBBRRGGX_BBRRGGXBBRRGGX_XXXXBBRRGGX
 
 // 800 TVL
 #define kMaxSlotMaskSize   5
@@ -957,14 +1062,16 @@ static const uint kSlotMasks8K600TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX * 
 #define kRYCBX      kRed, kYellow, kCyan, kBlue, kBlack  
 #define kRMCGX      kRed, kMagenta, kCyan, kGreen, kBlack  
 #define kBCYRX      kBlue, kCyan, kYellow, kRed, kBlack  
+#define kBMYGX      kBlue, kMagenta, kYellow, kGreen, kBlack 
 
 #define kRYCBXRYCBX_RYCBXXXXX_RYCBXRYCBX_XXXXRYCBX       kRYCBX, kRYCBX  ,   kRYCBX, kXXXX  ,   kRYCBX, kRYCBX  ,   kXXXX, kRYCBX    
 #define kRMCGXRMCGX_RMCGXXXXX_RMCGXRMCGX_XXXXRMCGX       kRMCGX, kRMCGX  ,   kRMCGX, kXXXX  ,   kRMCGX, kRMCGX  ,   kXXXX, kRMCGX    
 #define kBCYRXBCYRX_BCYRXXXXX_BCYRXBCYRX_XXXXBCYRX       kBCYRX, kBCYRX  ,   kBCYRX, kXXXX  ,   kBCYRX, kBCYRX  ,   kXXXX, kBCYRX    
+#define kBMYGXBMYGX_BMYGXXXXX_BMYGXBMYGX_XXXXBMYGX       kBMYGX, kBMYGX  ,   kBMYGX, kXXXX  ,   kBMYGX, kBMYGX  ,   kXXXX, kBMYGX
 
 static const uint kSlotMasks8K800TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX * kMaxSlotMaskSize] = 
 {
-   kRYCBXRYCBX_RYCBXXXXX_RYCBXRYCBX_XXXXRYCBX, kRMCGXRMCGX_RMCGXXXXX_RMCGXRMCGX_XXXXRMCGX, kBCYRXBCYRX_BCYRXXXXX_BCYRXBCYRX_XXXXBCYRX
+   kRYCBXRYCBX_RYCBXXXXX_RYCBXRYCBX_XXXXRYCBX, kRMCGXRMCGX_RMCGXXXXX_RMCGXRMCGX_XXXXRMCGX, kBCYRXBCYRX_BCYRXXXXX_BCYRXBCYRX_XXXXBCYRX, kBMYGXBMYGX_BMYGXXXXX_BMYGXBMYGX_XXXXBMYGX
 };
 
 #undef kMaxSlotMaskSize   
@@ -975,10 +1082,12 @@ static const uint kSlotMasks8K800TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX * 
 #undef kRYCBX    
 #undef kRMCGX
 #undef kBCYRX    
+#undef kBMYGX
 
 #undef kRYCBXRYCBX_RYCBXXXXX_RYCBXRYCBX_XXXXRYCBX   
 #undef kRMCGXRMCGX_RMCGXXXXX_RMCGXRMCGX_XXXXRMCGX   
 #undef kBCYRXBCYRX_BCYRXXXXX_BCYRXBCYRX_XXXXBCYRX   
+#undef kBMYGXBMYGX_BMYGXXXXX_BMYGXBMYGX_XXXXBMYGX
 
 
 // 1000 TVL
@@ -990,14 +1099,16 @@ static const uint kSlotMasks8K800TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX * 
 #define kRGBX       kRed, kGreen, kBlue, kBlack  
 #define kRBGX       kRed, kBlue, kGreen, kBlack  
 #define kBGRX       kBlue, kGreen, kRed, kBlack  
+#define kBRGX       kBlue, kRed, kGreen, kBlack
 
 #define kRGBXRGBX_RGBXXXXX_RGBXRGBX_XXXXRGBX       kRGBX, kRGBX  ,   kRGBX, kXXXX  ,   kRGBX, kRGBX  ,   kXXXX, kRGBX    
 #define kRBGXRBGX_RBGXXXXX_RBGXRBGX_XXXXRBGX       kRBGX, kRBGX  ,   kRBGX, kXXXX  ,   kRBGX, kRBGX  ,   kXXXX, kRBGX    
 #define kBGRXBGRX_BGRXXXXX_BGRXBGRX_XXXXBGRX       kBGRX, kBGRX  ,   kBGRX, kXXXX  ,   kBGRX, kBGRX  ,   kXXXX, kBGRX    
+#define kBRGXBRGX_BRGXXXXX_BRGXBRGX_XXXXBRGX       kBRGX, kBRGX  ,   kBRGX, kXXXX  ,   kBRGX, kBRGX  ,   kXXXX, kBRGX
 
 static const uint kSlotMasks8K1000TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX * kMaxSlotMaskSize] = 
 {
-   kRGBXRGBX_RGBXXXXX_RGBXRGBX_XXXXRGBX, kRBGXRBGX_RBGXXXXX_RBGXRBGX_XXXXRBGX, kBGRXBGRX_BGRXXXXX_BGRXBGRX_XXXXBGRX 
+   kRGBXRGBX_RGBXXXXX_RGBXRGBX_XXXXRGBX, kRBGXRBGX_RBGXXXXX_RBGXRBGX_XXXXRBGX, kBGRXBGRX_BGRXXXXX_BGRXBGRX_XXXXBGRX, kBRGXBRGX_BRGXXXXX_BRGXBRGX_XXXXBRGX 
 };
 
 #undef kMaxSlotMaskSize   
@@ -1008,10 +1119,12 @@ static const uint kSlotMasks8K1000TVL[kBGRAxis * kMaxSlotSizeY * kMaxSlotSizeX *
 #undef kRGBX    
 #undef kRBGX  
 #undef kBGRX     
+#undef kBRGX
  
 #undef kRGBXRGBX_RGBXXXXX_RGBXRGBX_XXXXRGBX   
 #undef kRBGXRBGX_RBGXXXXX_RBGXRBGX_XXXXRBGX   
 #undef kBGRXBGRX_BGRXXXXX_BGRXBGRX_XXXXBGRX   
+#undef kBRGXBRGX_BRGXXXXX_BRGXBRGX_XXXXBRGX
 
 ////////////////////////////////////////
 // REPLACE THESE

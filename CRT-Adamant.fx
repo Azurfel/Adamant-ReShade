@@ -4,7 +4,7 @@
 
 uniform float HCRT_HDR                             <ui_category = "Your Display's Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 1.0;  ui_label = "SDR | HDR";> = 1.0;
 uniform float HCRT_LCD_RESOLUTION                  <ui_category = "Your Display's Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 2.0;     ui_step = 1.0;  ui_label = "Display's Resolution: 1080p | 4K | 8K";> = 1.0;
-uniform float HCRT_LCD_SUBPIXEL                    <ui_category = "Your Display's Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 2.0;     ui_step = 1.0;  ui_label = "Display's Subpixel Layout: RGB | RWBG (OLED) | BGR | BRG";> = 0.0;
+uniform float HCRT_LCD_SUBPIXEL                    <ui_category = "Your Display's Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 3.0;     ui_step = 1.0;  ui_label = "Display's Subpixel Layout: RGB | RWBG (OLED) | BGR | BRG";> = 0.0;
 
 uniform float HCRT_MAX_NITS                        <ui_category = "HDR Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 10000.0; ui_step = 10.0; ui_label = "HDR: Display's Peak Luminance";> = 668.0;
 uniform float HCRT_PAPER_WHITE_NITS                <ui_category = "HDR Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 10000.0; ui_step = 10.0; ui_label = "HDR: Display's Paper White Luminance";> = 668.0;

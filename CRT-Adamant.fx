@@ -20,6 +20,7 @@ uniform float gamutsupport7                        <ui_category = "Content Color
 
 uniform float HCRT_CRT_SCREEN_TYPE                 <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 2.0;     ui_step = 1.0;  ui_label = "Screen Type: APERTURE GRILLE | SHADOW MASK | SLOT MASK";> = 0.0;
 uniform float HCRT_CRT_RESOLUTION                  <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 3.0;     ui_step = 1.0;  ui_label = "Resolution: 300TVL | 600TVL | 800TVL | 1000TVL";> = 1.0;
+uniform float HCRT_SCANLINE_MULTI                  <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = -16.0; ui_max = 3.0;     ui_step = 1.0;  ui_label = "Scanline Multiplier/Divisor";> = 1.0;
 uniform float HCRT_DOWNSAMPLE                      <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 1.0;  ui_label = "Downsample: Point | Box";> = 0.0;
 uniform float HCRT_WHITE_TEMPERATURE_D65           <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 18500.0; ui_step = 100.0; ui_label = "D65 White Temperature (Kelvin)";> = 6504.0;
 uniform float HCRT_WHITE_TEMPERATURE_D93           <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 18500.0; ui_step = 100.0; ui_label = "D93 White Temperature (Kelvin)";> = 6504.0;
@@ -61,6 +62,7 @@ uniform float HCRT_CRT_COLOUR_SYSTEM               <ui_category = "Legacy/Suppor
 uniform float HCRT_CRT_PHOSPHOR_SET                <ui_category = "Legacy/Support Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 5.0;     ui_step = 1.0;  ui_label = "Phosphors: NONE | P22-J | P22-80 | P22-90 | RPTV | 1953";> = 0.0;
 uniform float HCRT_PIN_PHASE                       <ui_category = "Legacy/Support Settings"; ui_type = "drag"; ui_min = -0.2; ui_max = 0.2;    ui_step = 0.01;  ui_label = "Pin Phase";> = 0.0;
 uniform float HCRT_PIN_AMP                         <ui_category = "Legacy/Support Settings"; ui_type = "drag"; ui_min = -0.2; ui_max = 0.2;    ui_step = 0.01;  ui_label = "Pin Amp";> = 0.0;
+uniform float ntsc_pseudo                          <ui_category = "Legacy/Support Settings"; ui_type = "drag"; ui_min = 1.0; ui_max = 3.0;     ui_step = 1.0;  ui_label = "Downsample Pseudo Hi-Res";> = 2.0;
 
 uniform float HCRT_OUTPUT_COLOUR_SPACE             <ui_category = "SDR Mode Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 2.0;     ui_step = 1.0;  ui_label = "SDR: Display's Colour Space: r709 | sRGB | DCI-P3";> = 0.0;
 uniform float HCRT_R709_GAMMA_OUT                  <ui_category = "SDR Mode Settings"; ui_type = "drag"; ui_min = 1.0; ui_max = 5.0;     ui_step = 0.01; ui_label = "SDR: r709 Gamma";> = 2.22;
@@ -329,7 +331,7 @@ static const uint kApertureGrilleMasks8K600TVL[kBGRAxis * kMaxApertureGrilleSize
 
 static const uint kApertureGrilleMasks8K800TVL[kBGRAxis * kMaxApertureGrilleSize] = 
 { 
-   kRYCBX, kRMCGX, kBCYRX,  kBMYGX
+   kRYCBX, kRMCGX, kBCYRX, kBMYGX
 };
 
 #undef kMaxApertureGrilleSize 
@@ -2454,8 +2456,22 @@ void AdamantPass(float4 vpos : SV_Position, float2 texcoord : TEXCOORD, out floa
          break;
       }
    }
+   
+   	float OriginalSizeX = CRT_Resolution_X;
+	float OriginalSizeY = CRT_Resolution_Y;
+	float scanline_multi = HCRT_SCANLINE_MULTI;
+//	float auto_res = AUTO_RES;
+//	float ntsc_pseudo_div = 1;
+//	float scanlinemult = 1;
+	
+	float ntsc_pseudo_div = (ntsc_pseudo == 1) ? 1.0 : (ntsc_pseudo == 2) ? 1.0 : ((ntsc_pseudo == 3) && (OriginalSizeX >= 480) && (OriginalSizeX / OriginalSizeY)) ? 0.5 : 1.0;
+	float scanlinemult = (HCRT_SCANLINE_MULTI == 1) ? 1.0 : (HCRT_SCANLINE_MULTI == 2) || ((HCRT_SCANLINE_MULTI == 3) && (((ntsc_pseudo == 1) && (OriginalSizeY < 300)) || ((ntsc_pseudo == 2) && (OriginalSizeY < 300)) || (ntsc_pseudo == 3.0))) ? 2.0 : (HCRT_SCANLINE_MULTI == -2) ? 0.5 : (HCRT_SCANLINE_MULTI == -3) ? 0.33333333333333333333333333333333 : (HCRT_SCANLINE_MULTI == -4) ? 0.25 : (HCRT_SCANLINE_MULTI == -5) ? 0.2 : (HCRT_SCANLINE_MULTI == -6) ? 0.16666666666666666666666666666667 : (HCRT_SCANLINE_MULTI == -7) ? 0.14285714285714285714285714285714 : (HCRT_SCANLINE_MULTI == -8) ? 0.125 : (HCRT_SCANLINE_MULTI == -9) ? 0.11111111111111111111111111111111 : (HCRT_SCANLINE_MULTI == -10) ? 0.1 : (HCRT_SCANLINE_MULTI == -11) ? 0.09090909090909090909090909090909 : (HCRT_SCANLINE_MULTI == -12) ? 0.08333333333333333333333333333333 : (HCRT_SCANLINE_MULTI == -13) ? 0.07692307692307692307692307692308 : (HCRT_SCANLINE_MULTI == -14) ? 0.07142857142857142857142857142857 : (HCRT_SCANLINE_MULTI == -15) ? 0.06666666666666666666666666666667 : (HCRT_SCANLINE_MULTI == -16) ? 0.0625 : 1.0;
+   
+   const float2 source_size_mod           = (source_size.xy * ntsc_pseudo_div) * scanlinemult;
 
-   const float scanline_size           = output_size.y / source_size.y;
+   const float2 output_size_mod           = output_size.xy;
+
+   const float scanline_size           = output_size_mod.y / source_size_mod.y;
 
    const float3 horizontal_convergence   = float3(HCRT_RED_HORIZONTAL_CONVERGENCE, HCRT_GREEN_HORIZONTAL_CONVERGENCE, HCRT_BLUE_HORIZONTAL_CONVERGENCE);
    const float3 vertical_convergence     = float3(HCRT_RED_VERTICAL_CONVERGENCE, HCRT_GREEN_VERTICAL_CONVERGENCE, HCRT_BLUE_VERTICAL_CONVERGENCE);
@@ -2475,7 +2491,7 @@ void AdamantPass(float4 vpos : SV_Position, float2 texcoord : TEXCOORD, out floa
 
       const float scanline_channel_0   = GenerateScanline(  channel_0,
                                                             tex_coord,
-                                                            source_size.xy, 
+                                                            source_size_mod.xy, 
                                                             scanline_size, 
                                                             horizontal_convergence[channel_0], 
                                                             vertical_convergence[channel_0], 
@@ -2494,7 +2510,7 @@ void AdamantPass(float4 vpos : SV_Position, float2 texcoord : TEXCOORD, out floa
 
       const float scanline_channel_1   = GenerateScanline(channel_1,
                                                           tex_coord,
-                                                          source_size.xy, 
+                                                          source_size_mod.xy, 
                                                           scanline_size, 
                                                           horizontal_convergence[channel_1], 
                                                           vertical_convergence[channel_1], 
@@ -2513,7 +2529,7 @@ void AdamantPass(float4 vpos : SV_Position, float2 texcoord : TEXCOORD, out floa
 
       const float scanline_channel_2   = GenerateScanline(channel_2,
                                                           tex_coord,
-                                                          source_size.xy, 
+                                                          source_size_mod.xy, 
                                                           scanline_size, 
                                                           horizontal_convergence[channel_2], 
                                                           vertical_convergence[channel_2], 
@@ -2556,7 +2572,7 @@ void AdamantPass(float4 vpos : SV_Position, float2 texcoord : TEXCOORD, out floa
    fragment = float4(gamma_corrected, 1.0f);
 }
 
-technique Adamant
+technique Adamant_pseudotest
 {
 	pass { VertexShader = PostProcessVS; PixelShader = Downsample; RenderTarget = SourceTexture; }
 	pass { VertexShader = PostProcessVS; PixelShader = ColourPass; RenderTarget = SDRTexture; } 

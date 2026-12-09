@@ -1163,7 +1163,7 @@ float4 mod(float4 x, float4 y)
 #define k1000TVL   3
 
 #define kColourSystems  4
-#define kPhosphorSets   5
+#define kPhosphorSets   6
 
 #define kD50            5003.0f
 #define kD55            5503.0f
@@ -1226,7 +1226,7 @@ static const float3x3 kXYZ_to_709 = float3x3(
     0.055630f, -0.203977f,  1.056972f);
 
 static const float3x3 kStandardsColourGamut[kColourSystems] = { k709_to_XYZ, kPAL_to_XYZ, kNTSC_to_XYZ, kNTSC_to_XYZ };
-static const float3x3 kPhosphorColourGamut[kPhosphorSets] = { kNTSCJ_P22_to_XYZ, kP2280_to_XYZ, kP2290_to_XYZ, kRPTV00_to_XYZ, k1953_to_XYZ };
+static const float3x3 kPhosphorColourGamut[kPhosphorSets] = { k709_to_XYZ, kNTSCJ_P22_to_XYZ, kP2280_to_XYZ, kP2290_to_XYZ, kRPTV00_to_XYZ, k1953_to_XYZ };
 
 //static const float kTemperatures[kColourSystems] = { kD65, kD65, kD65, kD93 }; 
 
@@ -1371,7 +1371,7 @@ float3 ColourGrade(const float3 colour)
 
    const float3 _linear          = pow(white_point, (HCRT_GAMMA_IN).xxx); // r601r709ToLinear(white_point); //
 
-   const float3 xyz              = phosphor_set == 0 ? mul(kStandardsColourGamut[colour_system], _linear) : mul(kPhosphorColourGamut[phosphor_set - 1], _linear);
+   const float3 xyz              = phosphor_set == 0 ? mul(kStandardsColourGamut[colour_system], _linear) : mul(kPhosphorColourGamut[phosphor_set], _linear);
 
    const float3 graded           = BrightnessContrastSaturation(xyz); 
 
@@ -2572,7 +2572,7 @@ void AdamantPass(float4 vpos : SV_Position, float2 texcoord : TEXCOORD, out floa
    fragment = float4(gamma_corrected, 1.0f);
 }
 
-technique Adamant_pseudotest
+technique CRT_Adamant
 {
 	pass { VertexShader = PostProcessVS; PixelShader = Downsample; RenderTarget = SourceTexture; }
 	pass { VertexShader = PostProcessVS; PixelShader = ColourPass; RenderTarget = SDRTexture; } 

@@ -2,75 +2,75 @@
 
 //#pragma format A2B10G10R10_UNORM_PACK32
 
-uniform float HCRT_HDR                             <ui_category = "Your Display's Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 1.0;  ui_label = "SDR | HDR";> = 1.0;
-uniform float HCRT_LCD_RESOLUTION                  <ui_category = "Your Display's Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 2.0;     ui_step = 1.0;  ui_label = "Display's Resolution: 1080p | 4K | 8K";> = 1.0;
-uniform float HCRT_LCD_SUBPIXEL                    <ui_category = "Your Display's Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 3.0;     ui_step = 1.0;  ui_label = "Display's Subpixel Layout: RGB | RWBG (OLED) | BGR | BRG";> = 0.0;
+uniform float HCRT_HDR                             <ui_category = "Your Display's Settings"; ui_type = "drag"; ui_min = 0.0;    ui_max = 1.0;     ui_step = 1.0;   ui_label = "SDR | HDR";> = 1.0;
+uniform float HCRT_LCD_RESOLUTION                  <ui_category = "Your Display's Settings"; ui_type = "drag"; ui_min = 0.0;    ui_max = 2.0;     ui_step = 1.0;   ui_label = "Display's Resolution: 1080p | 4K | 8K";> = 1.0;
+uniform float HCRT_LCD_SUBPIXEL                    <ui_category = "Your Display's Settings"; ui_type = "drag"; ui_min = 0.0;    ui_max = 3.0;     ui_step = 1.0;   ui_label = "Display's Subpixel Layout: RGB | RWBG (OLED) | BGR | BRG";> = 0.0;
 
-uniform float HCRT_MAX_NITS                        <ui_category = "HDR Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 10000.0; ui_step = 10.0; ui_label = "HDR: Display's Peak Luminance";> = 668.0;
-uniform float HCRT_PAPER_WHITE_NITS                <ui_category = "HDR Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 10000.0; ui_step = 10.0; ui_label = "HDR: Display's Paper White Luminance";> = 668.0;
-uniform float HCRT_CONTENT_GAMUT                   <ui_category = "HDR Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 27.0;     ui_step = 1.0;  ui_label = "HDR: Content Color Gamut";> = 17.0;
+uniform float HCRT_MAX_NITS                        <ui_category = "HDR Settings";            ui_type = "drag"; ui_min = 0.0;    ui_max = 10000.0; ui_step = 10.0;  ui_label = "HDR: Display's Peak Luminance";> = 668.0;
+uniform float HCRT_PAPER_WHITE_NITS                <ui_category = "HDR Settings";            ui_type = "drag"; ui_min = 0.0;    ui_max = 10000.0; ui_step = 10.0;  ui_label = "HDR: Display's Paper White Luminance";> = 668.0;
+uniform float HCRT_CONTENT_GAMUT                   <ui_category = "HDR Settings";            ui_type = "drag"; ui_min = 0.0;    ui_max = 27.0;    ui_step = 1.0;   ui_label = "HDR: Content Color Gamut";> = 17.0;
 
-uniform float gamutsupport1                        <ui_category = "Content Color Gamut Key"; ui_type = "drag"; ui_min = 0.0; ui_max = 0.0;    ui_step = 0.0;  ui_label = "0:CBS1951 | 1:1953 | 2:1953RP | 3:1961RP | 4:1964";> = 0.0;
-uniform float gamutsupport2                        <ui_category = "Content Color Gamut Key"; ui_type = "drag"; ui_min = 0.0; ui_max = 0.0;    ui_step = 0.0;  ui_label = "5:PAL | 6:Rec601 | 7:P22-J | 8:1970sRP";> = 0.0;
-uniform float gamutsupport3                        <ui_category = "Content Color Gamut Key"; ui_type = "drag"; ui_min = 0.0; ui_max = 0.0;    ui_step = 0.0;  ui_label = "9:1980sRP | 10:AppleRGB | 11:PhilipsPC | 12:P22-80";> = 0.0;
-uniform float gamutsupport4                        <ui_category = "Content Color Gamut Key"; ui_type = "drag"; ui_min = 0.0; ui_max = 0.0;    ui_step = 0.0;  ui_label = "13:P22-90 | 14:RPTV | 15:GBA | 16:PSP | 17:Rec709";> = 0.0;
-uniform float gamutsupport5                        <ui_category = "Content Color Gamut Key"; ui_type = "drag"; ui_min = 0.0; ui_max = 0.0;    ui_step = 0.0;  ui_label = "18:AdobeRGB | 19:DSLite | 20:OldiPhone | 21:PSP3K(PH)";> = 0.0;
-uniform float gamutsupport6                        <ui_category = "Content Color Gamut Key"; ui_type = "drag"; ui_min = 0.0; ui_max = 0.0;    ui_step = 0.0;  ui_label = "22:DisplayP3 | 23:AMOLED | 24:PSV(PH) | 25:PSV2K(PH)";> = 0.0;
-uniform float gamutsupport7                        <ui_category = "Content Color Gamut Key"; ui_type = "drag"; ui_min = 0.0; ui_max = 0.0;    ui_step = 0.0;  ui_label = "26:Ex709 | 27:Rec2020";> = 0.0;
+uniform float gamutsupport1                        <ui_category = "Content Color Gamut Key"; ui_type = "drag"; ui_min = 0.0;    ui_max = 0.0;     ui_step = 0.0;   ui_label = "0:CBS1951 | 1:1953 | 2:1953RP | 3:1961RP | 4:1964";> = 0.0;
+uniform float gamutsupport2                        <ui_category = "Content Color Gamut Key"; ui_type = "drag"; ui_min = 0.0;    ui_max = 0.0;     ui_step = 0.0;   ui_label = "5:PAL | 6:Rec601 | 7:P22-J | 8:1970sRP";> = 0.0;
+uniform float gamutsupport3                        <ui_category = "Content Color Gamut Key"; ui_type = "drag"; ui_min = 0.0;    ui_max = 0.0;     ui_step = 0.0;   ui_label = "9:1980sRP | 10:AppleRGB | 11:PhilipsPC | 12:P22-80";> = 0.0;
+uniform float gamutsupport4                        <ui_category = "Content Color Gamut Key"; ui_type = "drag"; ui_min = 0.0;    ui_max = 0.0;     ui_step = 0.0;   ui_label = "13:P22-90 | 14:RPTV | 15:GBA | 16:PSP | 17:Rec709";> = 0.0;
+uniform float gamutsupport5                        <ui_category = "Content Color Gamut Key"; ui_type = "drag"; ui_min = 0.0;    ui_max = 0.0;     ui_step = 0.0;   ui_label = "18:AdobeRGB | 19:DSLite | 20:OldiPhone | 21:PSP3K(PH)";> = 0.0;
+uniform float gamutsupport6                        <ui_category = "Content Color Gamut Key"; ui_type = "drag"; ui_min = 0.0;    ui_max = 0.0;     ui_step = 0.0;   ui_label = "22:DisplayP3 | 23:AMOLED | 24:PSV(PH) | 25:PSV2K(PH)";> = 0.0;
+uniform float gamutsupport7                        <ui_category = "Content Color Gamut Key"; ui_type = "drag"; ui_min = 0.0;    ui_max = 0.0;     ui_step = 0.0;   ui_label = "26:Ex709 | 27:Rec2020";> = 0.0;
 
-uniform float HCRT_CRT_SCREEN_TYPE                 <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 2.0;     ui_step = 1.0;   ui_label = "Screen Type: APERTURE GRILLE | SHADOW MASK | SLOT MASK";> = 0.0;
-uniform float HCRT_CRT_RESOLUTION                  <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 3.0;     ui_step = 1.0;   ui_label = "Resolution: 300TVL | 600TVL | 800TVL | 1000TVL";> = 1.0;
-uniform float HCRT_SCANLINE_MULTI                  <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = -16.0; ui_max = 3.0;   ui_step = 1.0;   ui_label = "Scanline Multiplier/Divisor";> = 1.0;
-uniform float HCRT_DOWNSAMPLE                      <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 1.0;   ui_label = "Downsample: Point | Box";> = 0.0;
-uniform float HCRT_WHITE_TEMPERATURE_D65           <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 18500.0; ui_step = 100.0; ui_label = "D65 White Temperature (Kelvin)";> = 6504.0;
-uniform float HCRT_WHITE_TEMPERATURE_D93           <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 18500.0; ui_step = 100.0; ui_label = "D93 White Temperature (Kelvin)";> = 6504.0;
-uniform float HCRT_BRIGHTNESS                      <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = -1.0; ui_max = 1.0;    ui_step = 0.01;  ui_label = "Brightness";> = 0.0;
-uniform float HCRT_CONTRAST                        <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = -1.0; ui_max = 1.0;    ui_step = 0.01;  ui_label = "Contrast";> = 0.0;
-uniform float HCRT_SATURATION                      <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = -1.0; ui_max = 1.0;    ui_step = 0.01;  ui_label = "Saturation";> = 0.0;
-uniform float HCRT_GAMMA_IN                        <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 1.0;  ui_max = 5.0;    ui_step = 0.01;  ui_label = "Gamma";> = 2.4;
-uniform float HCRT_GAMMA_CUTOFF                    <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0;  ui_max = 100.0;  ui_step = 1.0;   ui_label = "Inverse Gamma Cutoff (x1000)";> = 81.0;
-uniform float HCRT_TEX_COORD_NOISE                 <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0;  ui_max = 1.0;    ui_step = 1.0;   ui_label = "Scanline Noise";> = 0.0;
+uniform float HCRT_CRT_SCREEN_TYPE                 <ui_category = "CRT Settings";            ui_type = "drag"; ui_min = 0.0;    ui_max = 2.0;     ui_step = 1.0;   ui_label = "Screen Type: APERTURE GRILLE | SHADOW MASK | SLOT MASK";> = 0.0;
+uniform float HCRT_CRT_RESOLUTION                  <ui_category = "CRT Settings";            ui_type = "drag"; ui_min = 0.0;    ui_max = 3.0;     ui_step = 1.0;   ui_label = "Resolution: 300TVL | 600TVL | 800TVL | 1000TVL";> = 1.0;
+uniform float HCRT_SCANLINE_MULTI                  <ui_category = "CRT Settings";            ui_type = "drag"; ui_min = -16.0;  ui_max = 3.0;     ui_step = 1.0;   ui_label = "Scanline Multiplier/Divisor";> = 1.0;
+uniform float HCRT_DOWNSAMPLE                      <ui_category = "CRT Settings";            ui_type = "drag"; ui_min = 0.0;    ui_max = 1.0;     ui_step = 1.0;   ui_label = "Downsample: Point | Box";> = 0.0;
+uniform float HCRT_WHITE_TEMPERATURE_D65           <ui_category = "CRT Settings";            ui_type = "drag"; ui_min = 0.0;    ui_max = 18500.0; ui_step = 100.0; ui_label = "D65 White Temperature (Kelvin)";> = 6504.0;
+uniform float HCRT_WHITE_TEMPERATURE_D93           <ui_category = "CRT Settings";            ui_type = "drag"; ui_min = 0.0;    ui_max = 18500.0; ui_step = 100.0; ui_label = "D93 White Temperature (Kelvin)";> = 6504.0;
+uniform float HCRT_BRIGHTNESS                      <ui_category = "CRT Settings";            ui_type = "drag"; ui_min = -1.0;   ui_max = 1.0;     ui_step = 0.01;  ui_label = "Brightness";> = 0.0;
+uniform float HCRT_CONTRAST                        <ui_category = "CRT Settings";            ui_type = "drag"; ui_min = -1.0;   ui_max = 1.0;     ui_step = 0.01;  ui_label = "Contrast";> = 0.0;
+uniform float HCRT_SATURATION                      <ui_category = "CRT Settings";            ui_type = "drag"; ui_min = -1.0;   ui_max = 1.0;     ui_step = 0.01;  ui_label = "Saturation";> = 0.0;
+uniform float HCRT_GAMMA_IN                        <ui_category = "CRT Settings";            ui_type = "drag"; ui_min = 1.0;    ui_max = 5.0;     ui_step = 0.01;  ui_label = "Gamma";> = 2.4;
+uniform float HCRT_GAMMA_CUTOFF                    <ui_category = "CRT Settings";            ui_type = "drag"; ui_min = 0.0;    ui_max = 100.0;   ui_step = 1.0;   ui_label = "Inverse Gamma Cutoff (x1000)";> = 81.0;
+uniform float HCRT_TEX_COORD_NOISE                 <ui_category = "CRT Settings";            ui_type = "drag"; ui_min = 0.0;    ui_max = 1.0;     ui_step = 1.0;   ui_label = "Scanline Noise";> = 0.0;
 
-uniform float HCRT_V_SIZE                          <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Vertical Size";> = 1.0;
-uniform float HCRT_V_CENT                          <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = -200.0; ui_max = 200.0;ui_step = 1.0;   ui_label = "Vertical Center";> = 0.0;
-uniform float HCRT_RED_VERTICAL_CONVERGENCE        <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = -10.0 ; ui_max = 10.0; ui_step = 0.01;  ui_label = "Red Vertical Deconvergence";> = 0.0;
-uniform float HCRT_GREEN_VERTICAL_CONVERGENCE      <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = -10.0 ; ui_max = 10.0; ui_step = 0.01;  ui_label = "Green Vertical Deconvergence";> = 0.0;
-uniform float HCRT_BLUE_VERTICAL_CONVERGENCE       <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = -10.0 ; ui_max = 10.0; ui_step = 0.01;  ui_label = "Blue Vertical Deconvergence";> = 0.0;
-uniform float HCRT_RED_SCANLINE_MIN                <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Red Scanline Min";> = 0.65;
-uniform float HCRT_RED_SCANLINE_MAX                <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Red Scanline Max";> = 1.00;
-uniform float HCRT_RED_SCANLINE_ATTACK             <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Red Scanline Attack";> = 0.20;
-uniform float HCRT_GREEN_SCANLINE_MIN              <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Green Scanline Min";> = 0.65;
-uniform float HCRT_GREEN_SCANLINE_MAX              <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Green Scanline Max";> = 1.00;
-uniform float HCRT_GREEN_SCANLINE_ATTACK           <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Green Scanline Attack";> = 0.20;
-uniform float HCRT_BLUE_SCANLINE_MIN               <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Blue Scanline Min";> = 0.65;
-uniform float HCRT_BLUE_SCANLINE_MAX               <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Blue Scanline Max";> = 1.0;
-uniform float HCRT_BLUE_SCANLINE_ATTACK            <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Blue Scanline Attack";> = 0.20;
+uniform float HCRT_V_SIZE                          <ui_category = "Vertical Settings";       ui_type = "drag"; ui_min = 0.0;    ui_max = 1.0;     ui_step = 0.01;  ui_label = "Vertical Size";> = 1.0;
+uniform float HCRT_V_CENT                          <ui_category = "Vertical Settings";       ui_type = "drag"; ui_min = -200.0; ui_max = 200.0;   ui_step = 1.0;   ui_label = "Vertical Center";> = 0.0;
+uniform float HCRT_RED_VERTICAL_CONVERGENCE        <ui_category = "Vertical Settings";       ui_type = "drag"; ui_min = -10.0 ; ui_max = 10.0;    ui_step = 0.01;  ui_label = "Red Vertical Deconvergence";> = 0.0;
+uniform float HCRT_GREEN_VERTICAL_CONVERGENCE      <ui_category = "Vertical Settings";       ui_type = "drag"; ui_min = -10.0 ; ui_max = 10.0;    ui_step = 0.01;  ui_label = "Green Vertical Deconvergence";> = 0.0;
+uniform float HCRT_BLUE_VERTICAL_CONVERGENCE       <ui_category = "Vertical Settings";       ui_type = "drag"; ui_min = -10.0 ; ui_max = 10.0;    ui_step = 0.01;  ui_label = "Blue Vertical Deconvergence";> = 0.0;
+uniform float HCRT_RED_SCANLINE_MIN                <ui_category = "Vertical Settings";       ui_type = "drag"; ui_min = 0.0;    ui_max = 1.0;     ui_step = 0.01;  ui_label = "Red Scanline Min";> = 0.65;
+uniform float HCRT_RED_SCANLINE_MAX                <ui_category = "Vertical Settings";       ui_type = "drag"; ui_min = 0.0;    ui_max = 1.0;     ui_step = 0.01;  ui_label = "Red Scanline Max";> = 1.00;
+uniform float HCRT_RED_SCANLINE_ATTACK             <ui_category = "Vertical Settings";       ui_type = "drag"; ui_min = 0.0;    ui_max = 1.0;     ui_step = 0.01;  ui_label = "Red Scanline Attack";> = 0.20;
+uniform float HCRT_GREEN_SCANLINE_MIN              <ui_category = "Vertical Settings";       ui_type = "drag"; ui_min = 0.0;    ui_max = 1.0;     ui_step = 0.01;  ui_label = "Green Scanline Min";> = 0.65;
+uniform float HCRT_GREEN_SCANLINE_MAX              <ui_category = "Vertical Settings";       ui_type = "drag"; ui_min = 0.0;    ui_max = 1.0;     ui_step = 0.01;  ui_label = "Green Scanline Max";> = 1.00;
+uniform float HCRT_GREEN_SCANLINE_ATTACK           <ui_category = "Vertical Settings";       ui_type = "drag"; ui_min = 0.0;    ui_max = 1.0;     ui_step = 0.01;  ui_label = "Green Scanline Attack";> = 0.20;
+uniform float HCRT_BLUE_SCANLINE_MIN               <ui_category = "Vertical Settings";       ui_type = "drag"; ui_min = 0.0;    ui_max = 1.0;     ui_step = 0.01;  ui_label = "Blue Scanline Min";> = 0.65;
+uniform float HCRT_BLUE_SCANLINE_MAX               <ui_category = "Vertical Settings";       ui_type = "drag"; ui_min = 0.0;    ui_max = 1.0;     ui_step = 0.01;  ui_label = "Blue Scanline Max";> = 1.0;
+uniform float HCRT_BLUE_SCANLINE_ATTACK            <ui_category = "Vertical Settings";       ui_type = "drag"; ui_min = 0.0;    ui_max = 1.0;     ui_step = 0.01;  ui_label = "Blue Scanline Attack";> = 0.20;
 
-uniform float HCRT_H_SIZE                          <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Horizontal Size";> = 1.0;
-uniform float HCRT_H_CENT                          <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = -200.0; ui_max = 200.0;ui_step = 1.0;   ui_label = "Horizontal Center";> = 0.0;
-uniform float HCRT_RED_HORIZONTAL_CONVERGENCE      <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = -10.0 ; ui_max = 10.0; ui_step = 0.01;  ui_label = "Red Horizontal Deconvergence";> = 0.0;
-uniform float HCRT_GREEN_HORIZONTAL_CONVERGENCE    <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = -10.0 ; ui_max = 10.0; ui_step = 0.01;  ui_label = "Green Horizontal Deconvergence";> = 0.0;
-uniform float HCRT_BLUE_HORIZONTAL_CONVERGENCE     <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = -10.0 ; ui_max = 10.0; ui_step = 0.01;  ui_label = "Blue Horizontal Deconvergence";> = 0.0;
-uniform float HCRT_RED_BEAM_SHARPNESS              <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 5.0;     ui_step = 0.05;  ui_label = "Red Beam Sharpness";> = 1.75;
-uniform float HCRT_RED_BEAM_ATTACK                 <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 2.0;     ui_step = 0.01;  ui_label = "Red Beam Attack";> = 0.50;
-uniform float HCRT_GREEN_BEAM_SHARPNESS            <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 5.0;     ui_step = 0.05;  ui_label = "Green Beam Sharpness";> = 1.75;
-uniform float HCRT_GREEN_BEAM_ATTACK               <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 2.0;     ui_step = 0.01;  ui_label = "Green Beam Attack";> = 0.50;
-uniform float HCRT_BLUE_BEAM_SHARPNESS             <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 5.0;     ui_step = 0.05;  ui_label = "Blue Beam Sharpness";> = 1.75;
-uniform float HCRT_BLUE_BEAM_ATTACK                <ui_category = "Horizontal Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 2.0;     ui_step = 0.01;  ui_label = "Blue Beam Attack";> = 0.50;
+uniform float HCRT_H_SIZE                          <ui_category = "Horizontal Settings";     ui_type = "drag"; ui_min = 0.0;    ui_max = 1.0;     ui_step = 0.01;  ui_label = "Horizontal Size";> = 1.0;
+uniform float HCRT_H_CENT                          <ui_category = "Horizontal Settings";     ui_type = "drag"; ui_min = -200.0; ui_max = 200.0;   ui_step = 1.0;   ui_label = "Horizontal Center";> = 0.0;
+uniform float HCRT_RED_HORIZONTAL_CONVERGENCE      <ui_category = "Horizontal Settings";     ui_type = "drag"; ui_min = -10.0 ; ui_max = 10.0;    ui_step = 0.01;  ui_label = "Red Horizontal Deconvergence";> = 0.0;
+uniform float HCRT_GREEN_HORIZONTAL_CONVERGENCE    <ui_category = "Horizontal Settings";     ui_type = "drag"; ui_min = -10.0 ; ui_max = 10.0;    ui_step = 0.01;  ui_label = "Green Horizontal Deconvergence";> = 0.0;
+uniform float HCRT_BLUE_HORIZONTAL_CONVERGENCE     <ui_category = "Horizontal Settings";     ui_type = "drag"; ui_min = -10.0 ; ui_max = 10.0;    ui_step = 0.01;  ui_label = "Blue Horizontal Deconvergence";> = 0.0;
+uniform float HCRT_RED_BEAM_SHARPNESS              <ui_category = "Horizontal Settings";     ui_type = "drag"; ui_min = 0.0;    ui_max = 5.0;     ui_step = 0.05;  ui_label = "Red Beam Sharpness";> = 1.75;
+uniform float HCRT_RED_BEAM_ATTACK                 <ui_category = "Horizontal Settings";     ui_type = "drag"; ui_min = 0.0;    ui_max = 2.0;     ui_step = 0.01;  ui_label = "Red Beam Attack";> = 0.50;
+uniform float HCRT_GREEN_BEAM_SHARPNESS            <ui_category = "Horizontal Settings";     ui_type = "drag"; ui_min = 0.0;    ui_max = 5.0;     ui_step = 0.05;  ui_label = "Green Beam Sharpness";> = 1.75;
+uniform float HCRT_GREEN_BEAM_ATTACK               <ui_category = "Horizontal Settings";     ui_type = "drag"; ui_min = 0.0;    ui_max = 2.0;     ui_step = 0.01;  ui_label = "Green Beam Attack";> = 0.50;
+uniform float HCRT_BLUE_BEAM_SHARPNESS             <ui_category = "Horizontal Settings";     ui_type = "drag"; ui_min = 0.0;    ui_max = 5.0;     ui_step = 0.05;  ui_label = "Blue Beam Sharpness";> = 1.75;
+uniform float HCRT_BLUE_BEAM_ATTACK                <ui_category = "Horizontal Settings";     ui_type = "drag"; ui_min = 0.0;    ui_max = 2.0;     ui_step = 0.01;  ui_label = "Blue Beam Attack";> = 0.50;
 
-uniform float HCRT_COLOUR_ACCURATE                 <ui_category = "Legacy/Support Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 1.0;  ui_label = "Mask Accurate/Colour Accurate";> = 1.0;
-uniform float HCRT_CRT_COLOUR_SYSTEM               <ui_category = "Legacy/Support Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 3.0;     ui_step = 1.0;  ui_label = "Colour System: r709 | PAL | NTSC-U | NTSC-J";> = 0.0;
-uniform float HCRT_CRT_PHOSPHOR_SET                <ui_category = "Legacy/Support Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 5.0;     ui_step = 1.0;  ui_label = "Phosphors: NONE | P22-J | P22-80 | P22-90 | RPTV | 1953";> = 0.0;
-uniform float HCRT_PIN_PHASE                       <ui_category = "Legacy/Support Settings"; ui_type = "drag"; ui_min = -0.2; ui_max = 0.2;    ui_step = 0.01;  ui_label = "Pin Phase";> = 0.0;
-uniform float HCRT_PIN_AMP                         <ui_category = "Legacy/Support Settings"; ui_type = "drag"; ui_min = -0.2; ui_max = 0.2;    ui_step = 0.01;  ui_label = "Pin Amp";> = 0.0;
-uniform float ntsc_pseudo                          <ui_category = "Legacy/Support Settings"; ui_type = "drag"; ui_min = 1.0; ui_max = 3.0;     ui_step = 1.0;  ui_label = "Downsample Pseudo Hi-Res";> = 2.0;
+uniform float HCRT_COLOUR_ACCURATE                 <ui_category = "Legacy/Support Settings"; ui_type = "drag"; ui_min = 0.0;    ui_max = 1.0;     ui_step = 1.0;   ui_label = "Mask Accurate/Colour Accurate";> = 1.0;
+uniform float HCRT_CRT_COLOUR_SYSTEM               <ui_category = "Legacy/Support Settings"; ui_type = "drag"; ui_min = 0.0;    ui_max = 3.0;     ui_step = 1.0;   ui_label = "Colour System: r709 | PAL | NTSC-U | NTSC-J";> = 0.0;
+uniform float HCRT_CRT_PHOSPHOR_SET                <ui_category = "Legacy/Support Settings"; ui_type = "drag"; ui_min = 0.0;    ui_max = 5.0;     ui_step = 1.0;   ui_label = "Phosphors: NONE | P22-J | P22-80 | P22-90 | RPTV | 1953";> = 0.0;
+uniform float HCRT_PIN_PHASE                       <ui_category = "Legacy/Support Settings"; ui_type = "drag"; ui_min = -0.2;   ui_max = 0.2;     ui_step = 0.01;  ui_label = "Pin Phase";> = 0.0;
+uniform float HCRT_PIN_AMP                         <ui_category = "Legacy/Support Settings"; ui_type = "drag"; ui_min = -0.2;   ui_max = 0.2;     ui_step = 0.01;  ui_label = "Pin Amp";> = 0.0;
+uniform float ntsc_pseudo                          <ui_category = "Legacy/Support Settings"; ui_type = "drag"; ui_min = 1.0;    ui_max = 3.0;     ui_step = 1.0;   ui_label = "Downsample Pseudo Hi-Res";> = 2.0;
 
-uniform float HCRT_OUTPUT_COLOUR_SPACE             <ui_category = "SDR Mode Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 2.0;     ui_step = 1.0;  ui_label = "SDR: Display's Colour Space: r709 | sRGB | DCI-P3";> = 0.0;
-uniform float HCRT_R709_GAMMA_OUT                  <ui_category = "SDR Mode Settings"; ui_type = "drag"; ui_min = 1.0; ui_max = 5.0;     ui_step = 0.01; ui_label = "SDR: r709 Gamma";> = 2.22;
-uniform float HCRT_SRGB_GAMMA_OUT                  <ui_category = "SDR Mode Settings"; ui_type = "drag"; ui_min = 1.0; ui_max = 5.0;     ui_step = 0.01; ui_label = "SDR: sRGB Gamma";> = 2.4;
-uniform float HCRT_P3_GAMMA_OUT                    <ui_category = "SDR Mode Settings"; ui_type = "drag"; ui_min = 1.0; ui_max = 5.0;     ui_step = 0.01; ui_label = "SDR: DCI-P3 Gamma";> = 2.6;
-uniform float HCRT_R709_GAMMA_CUTOFF               <ui_category = "SDR Mode Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 100.0;   ui_step = 1.0;  ui_label = "SDR: r709 Gamma Cutoff (x1000)";> = 18.0;
-uniform float HCRT_SRGB_GAMMA_CUTOFF               <ui_category = "SDR Mode Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 100.0;   ui_step = 1.0;  ui_label = "SDR: sRGB Gamma Cutoff (x1000)";> = 31.0;
+uniform float HCRT_OUTPUT_COLOUR_SPACE             <ui_category = "SDR Mode Settings";       ui_type = "drag"; ui_min = 0.0;    ui_max = 2.0;     ui_step = 1.0;   ui_label = "SDR: Display's Colour Space: r709 | sRGB | DCI-P3";> = 0.0;
+uniform float HCRT_R709_GAMMA_OUT                  <ui_category = "SDR Mode Settings";       ui_type = "drag"; ui_min = 1.0;    ui_max = 5.0;     ui_step = 0.01;  ui_label = "SDR: r709 Gamma";> = 2.22;
+uniform float HCRT_SRGB_GAMMA_OUT                  <ui_category = "SDR Mode Settings";       ui_type = "drag"; ui_min = 1.0;    ui_max = 5.0;     ui_step = 0.01;  ui_label = "SDR: sRGB Gamma";> = 2.4;
+uniform float HCRT_P3_GAMMA_OUT                    <ui_category = "SDR Mode Settings";       ui_type = "drag"; ui_min = 1.0;    ui_max = 5.0;     ui_step = 0.01;  ui_label = "SDR: DCI-P3 Gamma";> = 2.6;
+uniform float HCRT_R709_GAMMA_CUTOFF               <ui_category = "SDR Mode Settings";       ui_type = "drag"; ui_min = 0.0;    ui_max = 100.0;   ui_step = 1.0;   ui_label = "SDR: r709 Gamma Cutoff (x1000)";> = 18.0;
+uniform float HCRT_SRGB_GAMMA_CUTOFF               <ui_category = "SDR Mode Settings";       ui_type = "drag"; ui_min = 0.0;    ui_max = 100.0;   ui_step = 1.0;   ui_label = "SDR: sRGB Gamma Cutoff (x1000)";> = 31.0;
 
 
 #define COMPAT_TEXTURE(c, d) tex2D(c, d)

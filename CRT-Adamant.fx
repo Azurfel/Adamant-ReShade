@@ -18,10 +18,10 @@ uniform float gamutsupport5                        <ui_category = "Content Color
 uniform float gamutsupport6                        <ui_category = "Content Color Gamut Key"; ui_type = "drag"; ui_min = 0.0; ui_max = 0.0;    ui_step = 0.0;  ui_label = "22:DisplayP3 | 23:AMOLED | 24:PSV(PH) | 25:PSV2K(PH)";> = 0.0;
 uniform float gamutsupport7                        <ui_category = "Content Color Gamut Key"; ui_type = "drag"; ui_min = 0.0; ui_max = 0.0;    ui_step = 0.0;  ui_label = "26:Ex709 | 27:Rec2020";> = 0.0;
 
-uniform float HCRT_CRT_SCREEN_TYPE                 <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 2.0;     ui_step = 1.0;  ui_label = "Screen Type: APERTURE GRILLE | SHADOW MASK | SLOT MASK";> = 0.0;
-uniform float HCRT_CRT_RESOLUTION                  <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 3.0;     ui_step = 1.0;  ui_label = "Resolution: 300TVL | 600TVL | 800TVL | 1000TVL";> = 1.0;
-uniform float HCRT_SCANLINE_MULTI                  <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = -16.0; ui_max = 3.0;     ui_step = 1.0;  ui_label = "Scanline Multiplier/Divisor";> = 1.0;
-uniform float HCRT_DOWNSAMPLE                      <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 1.0;  ui_label = "Downsample: Point | Box";> = 0.0;
+uniform float HCRT_CRT_SCREEN_TYPE                 <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 2.0;     ui_step = 1.0;   ui_label = "Screen Type: APERTURE GRILLE | SHADOW MASK | SLOT MASK";> = 0.0;
+uniform float HCRT_CRT_RESOLUTION                  <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 3.0;     ui_step = 1.0;   ui_label = "Resolution: 300TVL | 600TVL | 800TVL | 1000TVL";> = 1.0;
+uniform float HCRT_SCANLINE_MULTI                  <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = -16.0; ui_max = 3.0;   ui_step = 1.0;   ui_label = "Scanline Multiplier/Divisor";> = 1.0;
+uniform float HCRT_DOWNSAMPLE                      <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 1.0;   ui_label = "Downsample: Point | Box";> = 0.0;
 uniform float HCRT_WHITE_TEMPERATURE_D65           <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 18500.0; ui_step = 100.0; ui_label = "D65 White Temperature (Kelvin)";> = 6504.0;
 uniform float HCRT_WHITE_TEMPERATURE_D93           <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 18500.0; ui_step = 100.0; ui_label = "D93 White Temperature (Kelvin)";> = 6504.0;
 uniform float HCRT_BRIGHTNESS                      <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = -1.0; ui_max = 1.0;    ui_step = 0.01;  ui_label = "Brightness";> = 0.0;
@@ -29,6 +29,7 @@ uniform float HCRT_CONTRAST                        <ui_category = "CRT Settings"
 uniform float HCRT_SATURATION                      <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = -1.0; ui_max = 1.0;    ui_step = 0.01;  ui_label = "Saturation";> = 0.0;
 uniform float HCRT_GAMMA_IN                        <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 1.0;  ui_max = 5.0;    ui_step = 0.01;  ui_label = "Gamma";> = 2.4;
 uniform float HCRT_GAMMA_CUTOFF                    <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0;  ui_max = 100.0;  ui_step = 1.0;   ui_label = "Inverse Gamma Cutoff (x1000)";> = 81.0;
+uniform float HCRT_TEX_COORD_NOISE                 <ui_category = "CRT Settings"; ui_type = "drag"; ui_min = 0.0;  ui_max = 1.0;    ui_step = 1.0;   ui_label = "Scanline Noise";> = 0.0;
 
 uniform float HCRT_V_SIZE                          <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = 0.0; ui_max = 1.0;     ui_step = 0.01;  ui_label = "Vertical Size";> = 1.0;
 uniform float HCRT_V_CENT                          <ui_category = "Vertical Settings"; ui_type = "drag"; ui_min = -200.0; ui_max = 200.0;ui_step = 1.0;   ui_label = "Vertical Center";> = 0.0;
@@ -90,6 +91,8 @@ sampler SourceSDR {Texture = SDRTexture; MagFilter = POINT; MinFilter = POINT; M
 
 texture HDRTexture { Width = CRT_Resolution_X; Height = CRT_Resolution_Y; Format = RGBA16F; };
 sampler SourceHDR {Texture = HDRTexture; MagFilter = POINT; MinFilter = POINT; MipFilter = POINT; };
+
+uniform int framecount<source="framecount";>;
 
 
 #define kChannelMask          3
@@ -1804,6 +1807,20 @@ static const float4 kAttackControlPoints     = float4(0.0f, 1.0f, 1.0f, 1.0f);
 //   float4 t = float4(1.0, t0, t0*t0, t0*t0*t0);
 //   return dot(t, control_points * kCubicBezier);
 //}
+   
+float rand(float2 n) { return frac(sin(dot(n, float2(12.9898, 4.1414))) * 43758.5453); }
+
+float noise(float2 p)
+   {
+   float2 ip = floor(p);
+   float2 u = frac(p);
+   u = u*u*(3.0-2.0*u);
+	
+   float noiseres = lerp(
+		lerp(rand(ip),rand(ip+float2(1.0,0.0)),u.x),
+		lerp(rand(ip+float2(0.0,1.0)),rand(ip+float2(1.0,1.0)),u.x),u.y);
+   return noiseres * noiseres;
+   }
 
 float4 BeamControlPoints(const float beam_attack, const bool falloff)
 {
@@ -2484,6 +2501,14 @@ void AdamantPass(float4 vpos : SV_Position, float2 texcoord : TEXCOORD, out floa
    const uint channel_count            = colour_mask & 3;
 
    float3 scanline_colour = 0.0f.xxx;
+   
+   if(HCRT_TEX_COORD_NOISE >= 1.0f)
+   {
+   float offset_x = noise(sin(vpos.xy) * float(framecount % 361));
+   float offset_y = noise(cos(vpos.yx) * float(framecount % 873));
+   
+   tex_coord = tex_coord + float2(offset_x, offset_y) * 0.0005;
+   }
 
    if(channel_count > 0)
    {
